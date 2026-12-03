@@ -421,17 +421,17 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="275"/>
         <source>Some index updates failed. Search results may be incomplete</source>
-        <translation type="unfinished"/>
+        <translation>Disa përditësime treguesi dështuan. Përfundimet e kërkimit mund të jenë të paplota.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="277"/>
         <source>Waiting for index service upgrade</source>
-        <translation type="unfinished"/>
+        <translation>Po pritet për përmirësim shërbimi treguesi</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="279"/>
         <source>Running on battery. Some content indexing has been paused</source>
-        <translation type="unfinished"/>
+        <translation>Po punohet nën bateri. Një pjesë e indeksimit të lëndës është ndalur</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="281"/>
