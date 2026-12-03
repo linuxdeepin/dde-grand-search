@@ -446,54 +446,54 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="299"/>
         <source>Index is being updated. File name and file content search are available</source>
-        <translation type="unfinished"/>
+        <translation>Treguesi po përditësohet. Kërkimi për emër kartele dhe lëndë kartele është gati.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="301"/>
         <source>Index is being updated. File name and image content search are available</source>
-        <translation type="unfinished"/>
+        <translation>Treguesi po përditësohet. Kërkimi për emër kartele dhe figurë është gati.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="302"/>
         <source>Index is being updated. File name search is available</source>
-        <translation type="unfinished"/>
+        <translation>Treguesi po përditësohet. Kërkimi për emër kartele është gati.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="492"/>
         <source>authorize</source>
-        <translation type="unfinished"/>
+        <translation>autorizoje</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="507"/>
         <source>, click </source>
-        <translation type="unfinished"/>
+        <translation>klikoni</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="508"/>
         <source> or </source>
-        <translation type="unfinished"/>
+        <translation>ose</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="509"/>
         <source> to experience immediately</source>
-        <translation type="unfinished"/>
+        <translation>që të kryhet menjëherë</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="495"/>
         <source>Retry update</source>
-        <translation type="unfinished"/>
+        <translation>Riprovo përditësim</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="496"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="501"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="503"/>
         <source>View</source>
-        <translation type="unfinished"/>
+        <translation>Shiheni</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="500"/>
         <source>Continue updating</source>
-        <translation type="unfinished"/>
+        <translation>Vazhdo përditësimin</translation>
     </message>
 </context>
 <context>
@@ -501,7 +501,7 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/semanticsearchwidget.cpp" line="50"/>
         <source>Smart search</source>
-        <translation type="unfinished"/>
+        <translation>Kërkim i mençur</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/semanticsearchwidget.cpp" line="61"/>
