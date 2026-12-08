@@ -1,3 +1,11 @@
+dde-grand-search (6.0.53) unstable; urgency=medium
+
+  * feat: add LayerShell support for Treeland Wayland
+  * fix: correct filename elision and tooltip wrapping
+  * i18n(grand-search): add pt_BR desktop entry translation
+
+ -- re2zero <yangwu@uniontech.com>  Tue, 08 Dec 2026 19:51:42 +0800
+
 dde-grand-search (6.0.52) unstable; urgency=medium
 
   * docs(grand-search): add Portuguese help manual
