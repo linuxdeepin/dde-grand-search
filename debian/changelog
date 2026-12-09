@@ -1,3 +1,15 @@
+dde-grand-search (6.1.6) unstable; urgency=medium
+
+  * i18n(grand-search): add pt_BR desktop entry translation
+
+ -- re2zero <yangwu@uniontech.com>  Tue, 08 Dec 2026 20:48:33 +0800
+
+dde-grand-search (6.1.5) unstable; urgency=medium
+
+  * docs(grand-search): add Portuguese help manual
+
+ -- Liu Zhangjian <liuzhangjian@uniontech.com>  Tue, 01 Dec 2026 20:45:15 +0800
+
 dde-grand-search (6.1.4) unstable; urgency=medium
 
   * feat: search applications by GenericName and Keywords
