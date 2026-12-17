@@ -282,7 +282,7 @@ QString SearchHintWidget::hintText(HintType type) const
 {
     switch (type) {
     case HintType::AuthHint:
-        return tr("Supports ") + QLocale().createSeparatedList(disabledSearchModes());
+        return tr("Experience ") + QLocale().createSeparatedList(disabledSearchModes());
     case HintType::IndexFailed:
         return tr("Some index updates failed. Search results may be incomplete");
     case HintType::IndexWaitingUpgrade:
@@ -522,13 +522,14 @@ QString SearchHintWidget::buildElidedText(int availableWidth) const
     }
 
     const auto &linkColor = palette().color(QPalette::Highlight).name();
-    const QString clickPrefix = tr(", click ");
     const QString orSeparator = tr(" or ");
-    const QString authSuffix = tr(" to experience immediately");
 
     QFontMetrics fm(m_contentLabel->font());
 
     // 构建点击动作部分并计算其宽度
+    // AuthHint: 授权链接置于描述之前，无前缀/后缀连接词
+    const bool isAuthHint = (m_currentType == HintType::AuthHint);
+    const QString clickPrefix = isAuthHint ? QString() : tr(", click ");
     QString clickHtml = clickPrefix;
     int clickW = fm.horizontalAdvance(clickPrefix);
     for (int i = 0; i < links.size(); ++i) {
@@ -540,14 +541,12 @@ QString SearchHintWidget::buildElidedText(int availableWidth) const
                              .arg(links.at(i).href, linkColor, links.at(i).text.toHtmlEscaped());
         clickW += fm.horizontalAdvance(links.at(i).text);
     }
-    if (m_currentType == HintType::AuthHint) {
-        clickHtml += authSuffix;
-        clickW += fm.horizontalAdvance(authSuffix);
-    }
 
     // 只对提示信息做尾部省略，点击动作部分始终完整显示
+    // AuthHint: 授权链接在前（一键授权体验"全文搜索"、…）
+    // 其他类型：描述在前，点击操作在后（…，点击 重试更新 或 查看）
     const QString elided = fm.elidedText(desc, Qt::ElideRight, availableWidth - clickW);
-    return elided + clickHtml;
+    return isAuthHint ? (clickHtml + elided) : (elided + clickHtml);
 }
 
 void SearchHintWidget::adjustElidedText()
