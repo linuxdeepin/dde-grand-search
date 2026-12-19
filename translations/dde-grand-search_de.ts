@@ -436,7 +436,7 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="293"/>
         <source>Power save mode is enabled. Some content indexing has been paused</source>
-        <translation type="unfinished"/>
+        <translation>Wegen des Energiesparmodus wurde manche Inhaltsindexierung ausgesetzt</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="295"/>
