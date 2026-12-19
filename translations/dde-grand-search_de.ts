@@ -421,7 +421,7 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="287"/>
         <source>Some index updates failed. Search results may be incomplete</source>
-        <translation type="unfinished"/>
+        <translation>Die Aktualisierung mancher Indizes ist fehlgeschlagen. Suchergebnisse könnten nicht komplett sein</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="289"/>
