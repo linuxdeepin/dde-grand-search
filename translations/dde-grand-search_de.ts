@@ -426,12 +426,12 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="289"/>
         <source>Waiting for index service upgrade</source>
-        <translation type="unfinished"/>
+        <translation>Warten auf Index-Dienste-Aktualisierung</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="291"/>
         <source>Running on battery. Some content indexing has been paused</source>
-        <translation type="unfinished"/>
+        <translation>Wegen Akkubetriebs wurde manche Inhaltsindexierung ausgesetzt</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="293"/>
