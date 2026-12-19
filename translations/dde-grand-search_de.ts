@@ -446,17 +446,17 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="311"/>
         <source>Index is being updated. File name and file content search are available</source>
-        <translation>Der Index wird aktualisiert. Dateinamens- und -inhaltssuche sind verfügbar</translation>
+        <translation>Der Index wird aktualisiert. Datei-Namens- und -Inhaltssuche sind verfügbar</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="313"/>
         <source>Index is being updated. File name and image content search are available</source>
-        <translation type="unfinished"/>
+        <translation>Der Index wird aktualisiert. Datei-Namens- und Bildinhaltssuche sind verfügbar</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="314"/>
         <source>Index is being updated. File name search is available</source>
-        <translation type="unfinished"/>
+        <translation>Der Index wird aktualisiert. Dateinamen-Suche ist verfügbar</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="510"/>
