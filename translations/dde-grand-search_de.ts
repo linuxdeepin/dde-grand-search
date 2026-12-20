@@ -501,7 +501,7 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/semanticsearchwidget.cpp" line="61"/>
         <source>When enabled, natural language search is supported in grand search, e.g., &quot;PPT documents edited yesterday&quot;.Using this feature requires file indexing to be enabled.</source>
-        <translation type="unfinished"/>
+        <translation>Falls eingerichtet, wird natürliche Sprache in der Großen Suche unterstützt, z.B. &quot;gestern bearbeitete PPT-Dokumente&quot;. Um das nutzen zu können, muss Datei-Indexierung eingerichtet sein.</translation>
     </message>
 </context>
 <context>
