@@ -216,6 +216,14 @@
         <source>Modified at </source>
         <translation>修改于 </translation>
     </message>
+    <message>
+        <source>Get</source>
+        <translation>获取</translation>
+    </message>
+    <message>
+        <source>Search in App Store for &quot;%1&quot;</source>
+        <translation>在应用商店中搜索“%1”</translation>
+    </message>
 </context>
 <context>
     <name>GrandSearch::GroupWidget</name>
@@ -607,8 +615,17 @@
     </message>
     <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="27"/>
+        <source>App Store</source>
+        <translation>应用商店</translation>
+    </message>
+    <message>
+        <location filename="../src/grand-search/gui/datadefine.h" line="28"/>
         <source>Settings</source>
         <translation>设置</translation>
+    </message>
+    <message>
+        <source>Unable to open App Store. Please check whether App Store is installed.</source>
+        <translation>无法打开应用商店，请检查应用商店是否已安装。</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="28"/>

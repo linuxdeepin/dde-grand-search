@@ -8,6 +8,7 @@
 #include "searchergroup.h"
 #include "searchplugin/pluginmanager.h"
 #include "app/desktopappsearcher.h"
+#include "appstore/appstoresearcher.h"
 #include "extend/extendsearcher.h"
 #include "web/statictextechoer.h"
 #include "file/filenamesearcher.h"

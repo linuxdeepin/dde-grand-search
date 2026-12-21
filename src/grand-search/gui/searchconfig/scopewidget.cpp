@@ -40,6 +40,7 @@ ScopeWidget::ScopeWidget(QWidget *parent)
     m_mainLayout->addWidget(m_groupLabel);
 
     m_groupName = { {GRANDSEARCH_GROUP_APP, GroupName_App}
+                    , {GRANDSEARCH_GROUP_APPSTORE, GroupName_AppStore}
                     , {GRANDSEARCH_GROUP_SETTING, GroupName_Setting}
                     , {GRANDSEARCH_GROUP_FILE_VIDEO, GroupName_Video}
                     , {GRANDSEARCH_GROUP_FILE_AUDIO, GroupName_Audio}
@@ -52,10 +53,10 @@ ScopeWidget::ScopeWidget(QWidget *parent)
 
     QStringList displayOrder;
     displayOrder << GRANDSEARCH_GROUP_FILE << GRANDSEARCH_GROUP_FOLDER << GRANDSEARCH_GROUP_FILE_DOCUMNET
-                 << GRANDSEARCH_GROUP_APP << GRANDSEARCH_GROUP_SETTING << GRANDSEARCH_GROUP_FILE_VIDEO
+                 << GRANDSEARCH_GROUP_APP << GRANDSEARCH_GROUP_APPSTORE << GRANDSEARCH_GROUP_SETTING << GRANDSEARCH_GROUP_FILE_VIDEO
                  << GRANDSEARCH_GROUP_FILE_AUDIO << GRANDSEARCH_GROUP_FILE_PICTURE << GRANDSEARCH_GROUP_WEB;
 
-    m_displayIcons = QStringList{"filesearch", "foldersearch", "documentsearch", "appsearch", "settingsearch"
+    m_displayIcons = QStringList{"filesearch", "foldersearch", "documentsearch", "appsearch", "deepin-app-store", "settingsearch"
                              , "videosearch", "audiosearch", "picturesearch", "websearch"};
 
     // 如果控制中心提供的设置搜索插件不存在，则从配置界面删除

@@ -27,10 +27,64 @@
 #define TailMaxWidth 150   // 拖尾信息最大显示宽度
 #define ContextLineSpacing 1   // 文件名与匹配内容行间距
 #define ListLineMargin 8   // 行上下边距
+#define ActionButtonPaddingHorizontal 10   // 动作按钮左右内边距
+#define ActionButtonPaddingVertical 4   // 动作按钮上下内边距
 
 DWIDGET_USE_NAMESPACE
 DGUI_USE_NAMESPACE
 using namespace GrandSearch;
+
+namespace {
+QFont actionButtonFont()
+{
+    return DFontSizeManager::instance()->get(DFontSizeManager::T8);
+}
+
+QSize getButtonSize()
+{
+    const QFontMetrics fm(actionButtonFont());
+    const QString text = QCoreApplication::translate("GrandSearch::GrandSearchListDelegate", "Get");
+    const int textWidth = fm.size(Qt::TextSingleLine, text).width();
+    const int textHeight = fm.height();
+    return QSize(textWidth + ActionButtonPaddingHorizontal * 2,
+                 textHeight + ActionButtonPaddingVertical * 2);
+}
+
+bool isGetButtonItem(const MatchedItem &item)
+{
+    if (item.searcher != GRANDSEARCH_CLASS_APPSTORE)
+        return false;
+
+    const QVariantHash extra = item.extra.toHash();
+    return !extra.value(GRANDSEARCH_PROPERTY_APPSTORE_SEARCH_MORE, false).toBool();
+}
+
+int actionAreaWidth(const MatchedItem &item)
+{
+    if (!isGetButtonItem(item))
+        return 0;
+    return getButtonSize().width() + ItemDataSpacing;
+}
+
+bool actionsVisible(const QStyleOptionViewItem &option, const QModelIndex &index,
+                    const MatchedItem &item, const GrandSearchListView *listview)
+{
+    if (!isGetButtonItem(item))
+        return false;
+
+    if (option.state & (QStyle::State_Selected | QStyle::State_MouseOver))
+        return true;
+
+    if (!listview || !index.isValid())
+        return false;
+
+    if (index == listview->currentIndex())
+        return true;
+
+    return listview->isActionHovered(index.row()) || listview->isActionPressed(index.row());
+}
+
+}
 
 GrandSearchListDelegate::GrandSearchListDelegate(QAbstractItemView *parent)
     : DStyledItemDelegate(parent)
@@ -78,12 +132,104 @@ void GrandSearchListDelegate::paint(QPainter *painter, const QStyleOptionViewIte
 
     // 调整右边距10px
     viewOption.rect.adjust(0, 0, -10, 0);
+    if (const auto *listview = qobject_cast<const GrandSearchListView *>(viewOption.widget))
+        viewOption.rect = visibleItemRect(viewOption.rect, listview->viewport());
 
     // 绘制图标（普通图标或缩略图）
     drawIcon(painter, viewOption, index);
 
     // 绘制匹配结果文本
     drawSearchResultText(painter, viewOption, index);
+
+    // 绘制动作按钮
+    drawActions(painter, viewOption, index);
+}
+
+bool GrandSearchListDelegate::hasGetButton(const MatchedItem &item)
+{
+    return isGetButtonItem(item);
+}
+
+QRect GrandSearchListDelegate::getButtonRect(const QRect &itemRect)
+{
+    const QSize size = getButtonSize();
+    const int x = itemRect.right() - size.width() + 1;
+    const int y = itemRect.top() + (itemRect.height() - size.height()) / 2;
+    return QRect(x, y, size.width(), size.height());
+}
+
+QRect GrandSearchListDelegate::getButtonRectForIndex(const QModelIndex &index, const QAbstractItemView *view)
+{
+    if (!view || !index.isValid())
+        return {};
+
+    QRect itemRect = view->visualRect(index);
+    itemRect.adjust(0, 0, -10, 0);
+    itemRect = visibleItemRect(itemRect, view->viewport());
+    return getButtonRect(itemRect);
+}
+
+QRect GrandSearchListDelegate::visibleItemRect(const QRect &itemRect, const QWidget *viewport)
+{
+    QRect rect = itemRect;
+    if (viewport) {
+        const int maxRight = viewport->width() - 1 - 10;
+        if (maxRight >= rect.left())
+            rect.setRight(qMin(rect.right(), maxRight));
+    }
+    return rect;
+}
+
+void GrandSearchListDelegate::drawActions(QPainter *painter, const QStyleOptionViewItem &option, const QModelIndex &index) const
+{
+    const MatchedItem &item = index.data(DATA_ROLE).value<MatchedItem>();
+    if (!isGetButtonItem(item))
+        return;
+
+    const GrandSearchListView *listview = qobject_cast<const GrandSearchListView *>(option.widget);
+    const bool isCurrent = listview && index.isValid() && index == listview->currentIndex();
+    if (!actionsVisible(option, index, item, listview))
+        return;
+
+    const QRect rect = getButtonRect(option.rect);
+    if (!rect.isValid())
+        return;
+
+    const bool isActive = (option.state & QStyle::State_Selected) || isCurrent;
+    const bool isDarkTheme = listview && listview->getThemeType() == DGuiApplicationHelper::DarkType;
+    const bool hovered = listview && listview->isActionHovered(index.row());
+    const bool pressed = listview && listview->isActionPressed(index.row());
+
+    QColor bgColor;
+    QColor textColor;
+    if (isActive) {
+        if (pressed)
+            bgColor = QColor(255, 255, 255, 110);
+        else if (hovered)
+            bgColor = QColor(255, 255, 255, 80);
+        else
+            bgColor = QColor(255, 255, 255, 51);
+        textColor = QColor(255, 255, 255, 230);
+    } else if (isDarkTheme) {
+        const int alpha = pressed ? 70 : (hovered ? 45 : 26);
+        bgColor = QColor(255, 255, 255, alpha);
+        textColor = QColor(255, 255, 255, 210);
+    } else {
+        const int alpha = pressed ? 70 : (hovered ? 45 : 26);
+        bgColor = QColor(0, 0, 0, alpha);
+        textColor = QColor(0, 0, 0, 210);
+    }
+
+    painter->save();
+    painter->setFont(actionButtonFont());
+    painter->setRenderHint(QPainter::Antialiasing);
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(bgColor);
+    painter->drawRoundedRect(rect, rect.height() / 2, rect.height() / 2);
+    painter->setPen(textColor);
+    painter->drawText(rect, Qt::AlignCenter,
+                      QCoreApplication::translate("GrandSearch::GrandSearchListDelegate", "Get"));
+    painter->restore();
 }
 
 QSize GrandSearchListDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const
@@ -96,6 +242,7 @@ QSize GrandSearchListDelegate::sizeHint(const QStyleOptionViewItem &option, cons
         if (extra.isValid()) {
             const QVariantHash &hash = extra.toHash();
             hasSecondLine = hash.contains(GRANDSEARCH_PROPERTY_ITEM_MATCHEDCONTEXT)
+                    || hash.contains(GRANDSEARCH_PROPERTY_ITEM_DESCRIPTION)
                     || hash.contains(GRANDSEARCH_PROPERTY_ITEM_TAILER)
                     || hash.contains(GRANDSEARCH_PROPERTY_ITEM_MODIFIED_TIME);
         }
@@ -154,6 +301,7 @@ void GrandSearchListDelegate::drawIcon(QPainter *painter, const QStyleOptionView
                                    option.rect.y() + option.rect.height() / 2));
 
         painter->save();
+        painter->setRenderHint(QPainter::SmoothPixmapTransform);
 
         // 圆角裁剪
         QPainterPath clipPath;
@@ -231,10 +379,14 @@ void GrandSearchListDelegate::drawSearchResultText(QPainter *painter, const QSty
     int textStartX = ItemDataSpacing + ListIconSize + ItemDataSpacing;
     int firstLineY = option.rect.y() + ListLineMargin;
     int secondLineY = firstLineY + nameFontMetrics.height() + ContextLineSpacing;
+    const bool showActions = actionsVisible(option, index, item, listview);
+    const int actionReservedWidth = showActions ? actionAreaWidth(item) : 0;
+    const int contentRight = option.rect.width() - actionReservedWidth;
 
     // 第一行：文件名
     drawItemName(painter, index, option, item.name, item.searcher, keywords,
-                 nameFont, nameFontMetrics, nameTextColor, isDark, firstLineY);
+                 nameFont, nameFontMetrics, nameTextColor, isDark, firstLineY,
+                 contentRight - textStartX);
 
     // 第二行颜色（修改时间、拖尾共用）
     QColor secondLineColor = isDark ? QColor("#FFFFFF") : QColor("#000000");
@@ -242,14 +394,14 @@ void GrandSearchListDelegate::drawSearchResultText(QPainter *painter, const QSty
 
     bool isPreview = listview->isPreviewItem();
     int currentX = textStartX;
-    int remainingWidth = option.rect.width() - currentX;
+    int remainingWidth = contentRight - currentX;
 
     // 修改时间（独立字段，不限制宽度）
     QString modifiedTime = extraHash.value(GRANDSEARCH_PROPERTY_ITEM_MODIFIED_TIME).toString();
     if (!modifiedTime.isEmpty()) {
         modifiedTime.prepend(tr("Modified at "));
         drawSecondLineText(painter, modifiedTime, secondFont, secondFontMetrics, secondLineColor, currentX, secondLineY);
-        remainingWidth = option.rect.width() - currentX;
+        remainingWidth = contentRight - currentX;
     }
 
     // 拖尾数据（预览时不显示）
@@ -258,21 +410,27 @@ void GrandSearchListDelegate::drawSearchResultText(QPainter *painter, const QSty
         if (!tailList.isEmpty()) {
             if (remainingWidth > ItemDataSpacing) {
                 currentX += ItemDataSpacing;
-                remainingWidth = option.rect.width() - currentX;
+                remainingWidth = contentRight - currentX;
             }
             currentX = drawTailText(painter, index, tailList, secondFont, secondFontMetrics,
                                     secondLineColor, remainingWidth, currentX, secondLineY);
-            remainingWidth = option.rect.width() - currentX;
+            remainingWidth = contentRight - currentX;
         }
     }
 
-    // 匹配摘要
-    if (!isPreview && remainingWidth > ItemDataSpacing) {
-        QString context = extraHash.value(GRANDSEARCH_PROPERTY_ITEM_MATCHEDCONTEXT).toString();
-        if (!context.isEmpty()) {
+    // 匹配摘要 / 描述信息
+    if (remainingWidth > 0) {
+        const QString context = extraHash.value(GRANDSEARCH_PROPERTY_ITEM_MATCHEDCONTEXT).toString();
+        const QString description = extraHash.value(GRANDSEARCH_PROPERTY_ITEM_DESCRIPTION).toString();
+        if (!isPreview && !context.isEmpty()) {
             currentX += ItemDataSpacing;
+            remainingWidth = contentRight - currentX;
             drawMatchedContext(painter, index, option, context, keywords,
                                secondFont, secondFontMetrics, isDark, secondLineY, currentX);
+        } else if (!description.isEmpty()) {
+            drawDescription(painter, index, option, description,
+                            secondFont, secondFontMetrics, isDark, secondLineY,
+                            currentX, remainingWidth);
         }
     }
 }
@@ -281,10 +439,10 @@ void GrandSearchListDelegate::drawItemName(QPainter *painter, const QModelIndex 
                                            const QString &name, const QString &searcher,
                                            const QStringList &keywords, const QFont &font,
                                            const QFontMetrics &fontMetrics, const QColor &textColor,
-                                           bool isDark, int startY) const
+                                           bool isDark, int startY, int maxWidth) const
 {
     int textStartX = ItemDataSpacing + ListIconSize + ItemDataSpacing;
-    int nameTextMaxWidth = option.rect.width() - textStartX;
+    int nameTextMaxWidth = maxWidth > 0 ? maxWidth : (option.rect.width() - textStartX);
 
     // 使用 QFontMetricsF 进行精确的字体宽度计算
     QFontMetricsF fontMetricsF(fontMetrics);
@@ -409,6 +567,48 @@ void GrandSearchListDelegate::drawMatchedContext(QPainter *painter, const QModel
         recordTooltipRegion(index.row(),
                             QRect(startX, startY, int(tl.naturalTextWidth()), fontMetrics.height()),
                             matchedContext);
+    }
+}
+
+void GrandSearchListDelegate::drawDescription(QPainter *painter, const QModelIndex &index, const QStyleOptionViewItem &option,
+                                              const QString &description, const QFont &font, const QFontMetrics &fontMetrics,
+                                              bool isDark, int startY, int startX, int maxWidth) const
+{
+    Q_UNUSED(option)
+
+    if (description.isEmpty() || maxWidth <= 0)
+        return;
+
+    QFontMetricsF fontMetricsF(font);
+    const QColor textColor = isDark ? QColor(255, 255, 255, int(255 * 0.5)) : QColor(0, 0, 0, int(255 * 0.5));
+
+    const HighlightUtils::ElideResult elideResult =
+            HighlightUtils::elideWithTracking(description, Qt::ElideRight, maxWidth, fontMetricsF);
+    if (elideResult.text.isEmpty())
+        return;
+
+    QTextCharFormat format;
+    format.setForeground(textColor);
+
+    QTextLayout layout;
+    layout.setText(elideResult.text);
+    layout.setFont(font);
+    layout.setFormats({ QTextLayout::FormatRange { 0, static_cast<int>(elideResult.text.length()), format } });
+    layout.beginLayout();
+    layout.createLine();
+    layout.endLayout();
+
+    painter->save();
+    painter->setPen(textColor);
+    painter->translate(startX, startY);
+    layout.draw(painter, QPointF(0, 0));
+    painter->restore();
+
+    if (elideResult.text != description) {
+        const QTextLine line = layout.lineAt(0);
+        recordTooltipRegion(index.row(),
+                            QRect(startX, startY, int(line.naturalTextWidth()), fontMetrics.height()),
+                            description);
     }
 }
 

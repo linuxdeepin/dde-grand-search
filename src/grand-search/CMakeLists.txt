@@ -125,6 +125,8 @@ set(GUISRC
     gui/exhibition/matchresult/listview/grandsearchlistmodel.cpp
     gui/exhibition/matchresult/listview/grandsearchlistview.h
     gui/exhibition/matchresult/listview/grandsearchlistview.cpp
+    gui/exhibition/matchresult/listview/remoteiconloader.h
+    gui/exhibition/matchresult/listview/remoteiconloader.cpp
     # viewMore
     gui/exhibition/matchresult/viewmore/viewmorebutton.cpp
     gui/exhibition/matchresult/viewmore/viewmorebutton.h

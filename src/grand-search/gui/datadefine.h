@@ -11,6 +11,7 @@
 
 // 组-列表对象名
 #define GroupObjName_App            "Group_App"
+#define GroupObjName_AppStore       "Group_AppStore"
 #define GroupObjName_Setting        "Group_Setting"
 #define GroupObjName_Video          "Group_Video"
 #define GroupObjName_Audio          "Group_Audio"
@@ -24,6 +25,7 @@
 // 组-中文词典翻译
 #define GroupName_Best              QObject::tr("Best match")
 #define GroupName_App               QObject::tr("Applications")
+#define GroupName_AppStore          QObject::tr("App Store")
 #define GroupName_Setting           QObject::tr("Settings")
 #define GroupName_Video             QObject::tr("Videos")
 #define GroupName_Audio             QObject::tr("Music")

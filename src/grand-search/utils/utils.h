@@ -121,6 +121,8 @@ public:
                               const QStringList &actions, const QVariantMap &hints);
 
 private:
+    static bool openAppStoreMatchedItem(const MatchedItem &item);
+    static bool openAppStoreUri(const QString &uri);
     static QMap<QString, QString> m_appIconNameMap;// 存放应用desktop文件对应的图标名称，用于搜索框应用图标刷新
     static QMimeDatabase m_mimeDb;
 };

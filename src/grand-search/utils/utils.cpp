@@ -504,6 +504,7 @@ void Utils::packageBestMatch(MatchedItemMap &map, int maxQuantity)
 
     // 待文件搜索各组去重后删除该黑名单
     static const QMap<QString, bool> blackGroup = {
+        { GRANDSEARCH_GROUP_APPSTORE, false },
         { GRANDSEARCH_GROUP_FILE_VIDEO, false },
         { GRANDSEARCH_GROUP_FILE_AUDIO, false },
         { GRANDSEARCH_GROUP_FILE_PICTURE, false },
@@ -656,6 +657,14 @@ QString Utils::appIconName(const MatchedItem &item)
 
         if (strAppIconName.isEmpty())
             strAppIconName = "preferences-system";
+    } else if (item.searcher == GRANDSEARCH_CLASS_APPSTORE) {
+        const QString defaultDesktopFile = "/usr/share/applications/deepin-app-store.desktop";
+        if (QFile::exists(defaultDesktopFile)) {
+            DDesktopEntry entry(defaultDesktopFile);
+            strAppIconName = entry.stringValue("Icon");
+        }
+        if (strAppIconName.isEmpty())
+            strAppIconName = "deepin-app-store";
     } else {
         // 搜索结果为文件，查询该文件对应默认打开应用图标的名称
         QString mimetype = item.type;
@@ -770,7 +779,10 @@ bool Utils::isResultFromBuiltSearch(const MatchedItem &item)
 
 bool Utils::openMatchedItem(const MatchedItem &item)
 {
-    qCDebug(logGrandSearch) << "Opening matched item - Searcher:" << item.searcher << "Item:" << item.item;
+    if (item.searcher == GRANDSEARCH_CLASS_APPSTORE)
+        qCDebug(logGrandSearch) << "Opening matched item - Searcher:" << item.searcher;
+    else
+        qCDebug(logGrandSearch) << "Opening matched item - Searcher:" << item.searcher << "Item:" << item.item;
 
     if (Utils::isResetSearcher(item.searcher)) {
         QDateTime time = QDateTime::currentDateTime();
@@ -797,6 +809,8 @@ bool Utils::openMatchedItem(const MatchedItem &item)
     } else if (item.searcher == GRANDSEARCH_CLASS_WEB_STATICTEXT) {   // 跳转浏览器
         qCDebug(logGrandSearch) << "Opening web search in browser:" << item.item;
         result = Utils::openWithBrowser(item.item);
+    } else if (item.searcher == GRANDSEARCH_CLASS_APPSTORE) {
+        result = openAppStoreMatchedItem(item);
     } else {   // 打开文件
         qCDebug(logGrandSearch) << "Opening file:" << item.item;
         result = openFile(item);
@@ -804,6 +818,53 @@ bool Utils::openMatchedItem(const MatchedItem &item)
 
     qCDebug(logGrandSearch) << "Matched item open operation completed - Result:" << result;
     return result;
+}
+
+bool Utils::openAppStoreMatchedItem(const MatchedItem &item)
+{
+    const QVariantHash extra = item.extra.toHash();
+    QString uri;
+    if (extra.value(GRANDSEARCH_PROPERTY_APPSTORE_SEARCH_MORE, false).toBool()) {
+        QString keyword = extra.value(GRANDSEARCH_PROPERTY_APPSTORE_KEYWORD).toString();
+        if (keyword.isEmpty() && item.item.startsWith(GRANDSEARCH_APPSTORE_SEARCH_ITEM_PREFIX)) {
+            keyword = QUrl::fromPercentEncoding(item.item.mid(qstrlen(GRANDSEARCH_APPSTORE_SEARCH_ITEM_PREFIX)).toUtf8());
+        }
+        if (keyword.isEmpty())
+            keyword = item.item;
+        uri = QStringLiteral(GRANDSEARCH_APPSTORE_SEARCH_URI_PREFIX)
+                + QString::fromLatin1(QUrl::toPercentEncoding(keyword));
+    } else {
+        uri = QStringLiteral(GRANDSEARCH_APPSTORE_DETAIL_URI_PREFIX) + item.item;
+    }
+
+    const bool ok = openAppStoreUri(uri);
+    if (!ok) {
+        notifyMessage(QObject::tr("App Store"),
+                      QObject::tr("Unable to open App Store. Please check whether App Store is installed."),
+                      {}, {});
+    }
+    return ok;
+}
+
+bool Utils::openAppStoreUri(const QString &uri)
+{
+    qCDebug(logGrandSearch) << "Opening app store business uri, length:" << uri.size();
+
+    QDBusInterface iface("com.home.appstore.client",
+                         "/com/home/appstore/client",
+                         "com.home.appstore.client",
+                         QDBusConnection::sessionBus());
+    if (!iface.isValid()) {
+        qCWarning(logGrandSearch) << "App store DBus interface invalid:" << iface.lastError().message();
+        return false;
+    }
+
+    const QDBusMessage reply = iface.call("openBusinessUri", uri);
+    if (reply.type() != QDBusMessage::ReplyMessage) {
+        qCWarning(logGrandSearch) << "Open app store uri failed:" << reply.errorMessage();
+        return false;
+    }
+    return true;
 }
 
 bool Utils::openMatchedItemWithCtrl(const MatchedItem &item)
@@ -1027,6 +1088,8 @@ QIcon Utils::defaultIcon(const MatchedItem &item)
 {
     if (item.searcher == GRANDSEARCH_CLASS_APP_DESKTOP)
         return QIcon::fromTheme("application-x-desktop");
+    else if (item.searcher == GRANDSEARCH_CLASS_APPSTORE)
+        return QIcon::fromTheme("deepin-app-store", QIcon::fromTheme("application-x-desktop"));
     else if (item.searcher == GRANDSEARCH_CLASS_FILE_DEEPIN
              || item.searcher == GRANDSEARCH_CLASS_FILE_FULLTEXT
              || item.searcher == GRANDSEARCH_CLASS_OCR_TEXT

@@ -33,6 +33,10 @@ void SearcherGroupPrivate::initBuiltin()
     appSearcher->asyncInit();
     m_builtin << appSearcher;
 
+    qCInfo(logDaemon) << "Initializing AppStoreSearcher";
+    auto appStoreSearcher = new AppStoreSearcher(this);
+    m_builtin << appStoreSearcher;
+
     qCInfo(logDaemon) << "Initializing StaticTextEchoer";
     auto stWebSearcher = new StaticTextEchoer(this);
     m_builtin << stWebSearcher;

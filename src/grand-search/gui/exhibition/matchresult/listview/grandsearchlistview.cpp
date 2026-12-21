@@ -5,6 +5,7 @@
 #include "grandsearchlistview.h"
 #include "grandsearchlistmodel.h"
 #include "grandsearchlistdelegate.h"
+#include "remoteiconloader.h"
 #include "utils/utils.h"
 #include "utils/highlightprovider.h"
 #include "global/matcheditem.h"
@@ -19,10 +20,14 @@
 
 #include <QDebug>
 #include <QFileInfo>
+#include <QIcon>
+#include <QLoggingCategory>
 #include <QPainter>
 #include <QMouseEvent>
+#include <QUrl>
 
 using namespace GrandSearch;
+Q_DECLARE_LOGGING_CATEGORY(logGrandSearch)
 DCORE_USE_NAMESPACE
 DGUI_USE_NAMESPACE
 DWIDGET_USE_NAMESPACE
@@ -36,6 +41,9 @@ GrandSearchListView::GrandSearchListView(QWidget *parent)
     setModel(m_model);
     m_delegate = new GrandSearchListDelegate(this);
     setItemDelegate(m_delegate);
+    m_iconLoader = new RemoteIconLoader(this);
+    connect(m_iconLoader, &RemoteIconLoader::iconReady,
+            this, &GrandSearchListView::updateRemoteIcon);
     setViewportMargins(0, 0, 0, 0);
     setUniformItemSizes(false);
     setIconSize({ ICON_SIZE, ICON_SIZE });
@@ -46,6 +54,7 @@ GrandSearchListView::GrandSearchListView(QWidget *parent)
     setLayoutMode(QListView::Batched);
     setBatchSize(2000);
     setMouseTracking(true);
+    viewport()->setMouseTracking(true);
 
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
@@ -173,6 +182,7 @@ void GrandSearchListView::clear()
         m_delegate->clearTooltipCache();
     if (m_model)
         m_model->clear();
+    clearActionState();
 }
 
 void GrandSearchListView::setSearchKeyword(const QString &keyword)
@@ -194,6 +204,44 @@ bool GrandSearchListView::isPreviewItem() const
     return m_isPreviewItem;
 }
 
+bool GrandSearchListView::isActionHovered(int row) const
+{
+    return m_hoveredActionRow == row;
+}
+
+bool GrandSearchListView::isActionPressed(int row) const
+{
+    return m_pressedActionRow == row;
+}
+
+void GrandSearchListView::updateActionHover(const QPoint &pos)
+{
+    int row = -1;
+    const QModelIndex index = indexAt(pos);
+    if (index.isValid()) {
+        const MatchedItem item = index.data(DATA_ROLE).value<MatchedItem>();
+        if (GrandSearchListDelegate::hasGetButton(item)) {
+            const QRect buttonRect = GrandSearchListDelegate::getButtonRectForIndex(index, this);
+            if (buttonRect.contains(pos))
+                row = index.row();
+        }
+    }
+
+    if (row != m_hoveredActionRow) {
+        m_hoveredActionRow = row;
+        viewport()->update();
+    }
+}
+
+void GrandSearchListView::clearActionState()
+{
+    if (m_hoveredActionRow != -1 || m_pressedActionRow != -1) {
+        m_hoveredActionRow = -1;
+        m_pressedActionRow = -1;
+        viewport()->update();
+    }
+}
+
 void GrandSearchListView::onSetThemeType(int type)
 {
     m_themeType = type;
@@ -205,6 +253,13 @@ bool GrandSearchListView::event(QEvent *event)
     return QListView::event(event);
 }
 
+bool GrandSearchListView::viewportEvent(QEvent *event)
+{
+    if (event->type() == QEvent::Leave)
+        clearActionState();
+    return DListView::viewportEvent(event);
+}
+
 void GrandSearchListView::mousePressEvent(QMouseEvent *event)
 {
     switch (event->button()) {
@@ -214,6 +269,18 @@ void GrandSearchListView::mousePressEvent(QMouseEvent *event)
             break;
 
         MatchedItem item = index.data(DATA_ROLE).value<MatchedItem>();
+        if (event->modifiers() != Qt::ControlModifier && GrandSearchListDelegate::hasGetButton(item)) {
+            if (GrandSearchListDelegate::getButtonRectForIndex(index, this).contains(event->pos())) {
+                m_hoveredActionRow = index.row();
+                m_pressedActionRow = index.row();
+                viewport()->update();
+                event->accept();
+                return;
+            }
+        }
+
+        m_pressedActionRow = -1;
+
         if (event->modifiers() == Qt::ControlModifier) {
             Utils::openMatchedItemWithCtrl(item);
             emit sigItemClicked();
@@ -235,6 +302,46 @@ void GrandSearchListView::mousePressEvent(QMouseEvent *event)
     }
 
     DListView::mousePressEvent(event);
+}
+
+void GrandSearchListView::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton && m_pressedActionRow != -1) {
+        const int pressedRow = m_pressedActionRow;
+        m_pressedActionRow = -1;
+
+        const QModelIndex index = indexAt(event->pos());
+        MatchedItem item;
+        bool hit = false;
+        if (index.isValid() && index.row() == pressedRow) {
+            item = index.data(DATA_ROLE).value<MatchedItem>();
+            if (GrandSearchListDelegate::hasGetButton(item)) {
+                hit = GrandSearchListDelegate::getButtonRectForIndex(index, this).contains(event->pos());
+            }
+        }
+        viewport()->update();
+
+        if (hit) {
+            Utils::openMatchedItem(item);
+            emit sigItemClicked();
+        }
+        event->accept();
+        return;
+    }
+
+    DListView::mouseReleaseEvent(event);
+}
+
+void GrandSearchListView::mouseMoveEvent(QMouseEvent *event)
+{
+    updateActionHover(event->pos());
+    DListView::mouseMoveEvent(event);
+}
+
+void GrandSearchListView::leaveEvent(QEvent *event)
+{
+    clearActionState();
+    DListView::leaveEvent(event);
 }
 
 void GrandSearchListView::onThumbnailReady(const QString &filePath, const QPixmap &thumbnail)
@@ -281,6 +388,15 @@ void GrandSearchListView::setData(const QModelIndex &index, const MatchedItem &i
     if (itemIcon.isNull())
         itemIcon = QIcon::fromTheme("unknown");
     m_model->setData(index, itemIcon, Qt::DecorationRole);
+
+    if (item.searcher == GRANDSEARCH_CLASS_APPSTORE) {
+        if (strIcon.startsWith("https://", Qt::CaseInsensitive)) {
+            const QPixmap cached = m_iconLoader->icon(strIcon);
+            if (!cached.isNull())
+                m_model->setData(index, QIcon(cached), Qt::DecorationRole);
+        }
+        return;
+    }
 
     // 异步请求缩略图
     if (!item.item.isEmpty()) {
@@ -338,6 +454,26 @@ void GrandSearchListView::updateThumbnail(const QString &filePath, const QPixmap
             m_model->setData(index, thumbnail, THUMBNAIL_ROLE);
             break;   // 找到后退出循环
         }
+    }
+}
+
+void GrandSearchListView::updateRemoteIcon(const QString &url, const QPixmap &pixmap)
+{
+    if (url.isEmpty() || pixmap.isNull() || !m_model)
+        return;
+
+    for (int row = 0; row < m_model->rowCount(); ++row) {
+        const QModelIndex index = m_model->index(row, 0);
+        if (!index.isValid())
+            continue;
+
+        const QVariant data = m_model->data(index, DATA_ROLE);
+        if (!data.isValid())
+            continue;
+
+        const MatchedItem item = data.value<MatchedItem>();
+        if (item.icon == url)
+            m_model->setData(index, QIcon(pixmap), Qt::DecorationRole);
     }
 }
 

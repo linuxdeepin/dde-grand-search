@@ -19,6 +19,7 @@ namespace GrandSearch {
 
 class GrandSearchListModel;
 class GrandSearchListDelegate;
+class RemoteIconLoader;
 class GrandSearchListView : public Dtk::Widget::DListView
 {
     Q_OBJECT
@@ -47,6 +48,9 @@ public:
     void updatePreviewItemState(const bool preview);
     bool isPreviewItem() const;
 
+    bool isActionHovered(int row) const;
+    bool isActionPressed(int row) const;
+
     /**
      * @brief 设置当前搜索关键词并清理旧的高亮任务
      * @param keyword 新的搜索关键词
@@ -70,7 +74,11 @@ signals:
 
 protected:
     bool event(QEvent *event) Q_DECL_OVERRIDE;
+    bool viewportEvent(QEvent *event) Q_DECL_OVERRIDE;
     void mousePressEvent(QMouseEvent *event) Q_DECL_OVERRIDE;
+    void mouseReleaseEvent(QMouseEvent *event) Q_DECL_OVERRIDE;
+    void mouseMoveEvent(QMouseEvent *event) Q_DECL_OVERRIDE;
+    void leaveEvent(QEvent *event) Q_DECL_OVERRIDE;
 
 private slots:
     /**
@@ -106,9 +114,17 @@ private:
      */
     void requestHighlightContent(const MatchedItem &item, bool highPriority = false);
 
+    void updateRemoteIcon(const QString &url, const QPixmap &pixmap);
+    void updateActionHover(const QPoint &pos);
+    void clearActionState();
+
 private:
     GrandSearchListModel *m_model = nullptr;
     GrandSearchListDelegate *m_delegate = nullptr;
+    RemoteIconLoader *m_iconLoader = nullptr;
+
+    int m_hoveredActionRow = -1;
+    int m_pressedActionRow = -1;
 
     int m_themeType = 1;   // 当前应用主题类型 1:浅色 2:深色 默认1:浅色
     MatchedItems m_matchedItems;
