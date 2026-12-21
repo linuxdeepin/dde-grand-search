@@ -36,6 +36,7 @@ UserPreferencePointer ConfigerPrivate::defaultSearcher()
     QVariantHash data = {
         { GRANDSEARCH_CLASS_FILE_DEEPIN, true },
         { GRANDSEARCH_CLASS_APP_DESKTOP, true },
+        { GRANDSEARCH_CLASS_APPSTORE, true },
         { GRANDSEARCH_CLASS_SETTING_CONTROLCENTER, true },
         { GRANDSEARCH_CLASS_WEB_STATICTEXT, true },
         { GRANDSEARCH_CLASS_FILE_FULLTEXT, true },
@@ -153,6 +154,13 @@ bool ConfigerPrivate::updateConfig1(QSettings *set)
         bool on = set->value(GRANDSEARCH_GROUP_APP, true).toBool();
         searcherConfig->setValue(GRANDSEARCH_CLASS_APP_DESKTOP, on);
         qCDebug(logDaemon) << "Application search configuration updated - Enabled:" << on;
+    }
+
+    // 设置是否启用应用商店搜索项
+    {
+        bool on = set->value(GRANDSEARCH_GROUP_APPSTORE, true).toBool();
+        searcherConfig->setValue(GRANDSEARCH_CLASS_APPSTORE, on);
+        qCDebug(logDaemon) << "App store search configuration updated - Enabled:" << on;
     }
 
     // 设置是否启用设置搜索项

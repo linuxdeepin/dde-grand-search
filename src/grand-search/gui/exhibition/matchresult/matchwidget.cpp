@@ -53,7 +53,8 @@ MatchWidget::MatchWidget(QWidget *parent)
     : DWidget(parent), d_p(new MatchWidgetPrivate(this))
 {
     m_groupHashShowOrder << GRANDSEARCH_GROUP_BEST << GRANDSEARCH_GROUP_FILE_SEMANTIC
-                         << GRANDSEARCH_GROUP_APP << GRANDSEARCH_GROUP_SETTING
+                         << GRANDSEARCH_GROUP_APP << GRANDSEARCH_GROUP_APPSTORE
+                         << GRANDSEARCH_GROUP_SETTING
                          << GRANDSEARCH_GROUP_WEB << GRANDSEARCH_GROUP_FILE_VIDEO
                          << GRANDSEARCH_GROUP_FILE_AUDIO << GRANDSEARCH_GROUP_FILE_OCR
                          << GRANDSEARCH_GROUP_FILE_PICTURE << GRANDSEARCH_GROUP_FILE_DOCUMNET
@@ -706,6 +707,7 @@ MatchedItems MatchWidget::deduplicateAgainstBestMatch(const MatchedItems &items,
 {
     // Groups in blackGroup always display their items regardless of Best Match
     static const QSet<QString> blackGroup = {
+        GRANDSEARCH_GROUP_APPSTORE,
         GRANDSEARCH_GROUP_FILE_VIDEO,
         GRANDSEARCH_GROUP_FILE_AUDIO,
         GRANDSEARCH_GROUP_FILE_PICTURE,

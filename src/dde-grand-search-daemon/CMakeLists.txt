@@ -22,6 +22,7 @@ find_package(${QT_NS} COMPONENTS
     Widgets
     Concurrent
     DBus
+    Network
 REQUIRED)
 find_package(deepin-qdbus-service REQUIRED)
 find_package(dfm${DTK_VERSION_MAJOR}-search REQUIRED)
@@ -34,6 +35,7 @@ set(Qt_LIBS
     ${QT_NS}::Widgets
     ${QT_NS}::DBus
     ${QT_NS}::Concurrent
+    ${QT_NS}::Network
 )
 
 set(DTK_LIBS
@@ -85,6 +87,14 @@ set(SEARCHER
     searcher/app/desktopappsearcher.cpp
     searcher/app/desktopappworker.h
     searcher/app/desktopappworker.cpp
+    searcher/appstore/appstoresearcher.h
+    searcher/appstore/appstoresearcher.cpp
+    searcher/appstore/appstoreworker.h
+    searcher/appstore/appstoreworker.cpp
+    searcher/appstore/appstoreheaderprovider.h
+    searcher/appstore/appstoreheaderprovider.cpp
+    searcher/appstore/appstorepackagecache.h
+    searcher/appstore/appstorepackagecache.cpp
     searcher/web/statictextechoer.h
     searcher/web/statictextechoer.cpp
     searcher/web/statictextworker.h

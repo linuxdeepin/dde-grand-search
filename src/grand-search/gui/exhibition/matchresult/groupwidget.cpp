@@ -288,6 +288,7 @@ QString GroupWidget::convertDisplayName(const QString &searchGroupName)
     static const QHash<QString, QString> groupDisplayName {
         { GRANDSEARCH_GROUP_BEST, GroupName_Best },
         { GRANDSEARCH_GROUP_APP, GroupName_App },
+        { GRANDSEARCH_GROUP_APPSTORE, GroupName_AppStore },
         { GRANDSEARCH_GROUP_SETTING, GroupName_Setting },
         { GRANDSEARCH_GROUP_FILE_VIDEO, GroupName_Video },
         { GRANDSEARCH_GROUP_FILE_AUDIO, GroupName_Audio },

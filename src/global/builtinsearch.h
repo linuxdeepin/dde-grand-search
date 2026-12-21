@@ -8,6 +8,7 @@
 // 定义内置搜索项的名称
 #define GRANDSEARCH_CLASS_FILE_DEEPIN "com.deepin.dde-grand-search.file-deepin"
 #define GRANDSEARCH_CLASS_APP_DESKTOP "com.deepin.dde-grand-search.app-desktop"
+#define GRANDSEARCH_CLASS_APPSTORE "com.deepin.dde-grand-search.appstore"
 #define GRANDSEARCH_CLASS_SETTING_CONTROLCENTER "com.deepin.dde-grand-search.dde-control-center-setting"
 #define GRANDSEARCH_CLASS_WEB_STATICTEXT "com.deepin.dde-grand-search.web-statictext"
 #define GRANDSEARCH_CLASS_FILE_SEMANTIC "com.deepin.dde-grand-search.semantic"
@@ -17,6 +18,7 @@
 // 搜索项所属组
 #define GRANDSEARCH_GROUP_BEST               "com.deepin.dde-grand-search.group.best-match"
 #define GRANDSEARCH_GROUP_APP                "com.deepin.dde-grand-search.group.application"
+#define GRANDSEARCH_GROUP_APPSTORE           "com.deepin.dde-grand-search.group.appstore"
 #define GRANDSEARCH_GROUP_SETTING            "com.deepin.dde-grand-search.group.dde-control-center-setting"
 #define GRANDSEARCH_GROUP_WEB                "com.deepin.dde-grand-search.group.web"
 
@@ -59,12 +61,27 @@
 // 匹配的关键词列表
 #define GRANDSEARCH_PROPERTY_ITEM_KEYWORDS          "itemKeywords"
 
+// 描述信息（第二行显示的简介，不参与关键词高亮）
+#define GRANDSEARCH_PROPERTY_ITEM_DESCRIPTION       "itemDescription"
+
+// 应用商店结果附加属性
+#define GRANDSEARCH_PROPERTY_APPSTORE_APPID         "appStoreAppId"
+#define GRANDSEARCH_PROPERTY_APPSTORE_URI           "appStoreUri"
+#define GRANDSEARCH_PROPERTY_APPSTORE_KEYWORD       "appStoreKeyword"
+#define GRANDSEARCH_PROPERTY_APPSTORE_SEARCH_MORE   "appStoreSearchMore"
+
+// 应用商店客户端 business uri 前缀
+#define GRANDSEARCH_APPSTORE_DETAIL_URI_PREFIX      "app_detail_info/"
+#define GRANDSEARCH_APPSTORE_SEARCH_URI_PREFIX      "searchApp?keyword="
+#define GRANDSEARCH_APPSTORE_SEARCH_ITEM_PREFIX     "appstore://search?keyword="
+
 /****************** 扩展数据 END ******************************/
 
 #define DEF_BUILTISEARCH_NAMES  \
 static const QStringList predefBuiltinSearches { \
 GRANDSEARCH_CLASS_FILE_DEEPIN, \
 GRANDSEARCH_CLASS_APP_DESKTOP, \
+GRANDSEARCH_CLASS_APPSTORE, \
 GRANDSEARCH_CLASS_WEB_STATICTEXT, \
 GRANDSEARCH_CLASS_FILE_SEMANTIC, \
 GRANDSEARCH_CLASS_FILE_FULLTEXT, \
