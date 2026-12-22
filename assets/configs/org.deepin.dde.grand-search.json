@@ -1,0 +1,226 @@
+{
+    "magic": "dsg.config.meta",
+    "version": "1.0",
+    "contents": {
+        "defaultSearchEngine": {
+            "value": "",
+            "serial": 0,
+            "flags": [],
+            "name": "Default search engine",
+            "name[zh_CN]": "默认搜索引擎",
+            "description": "Default search engine used for web search. Empty string falls back to the system language default engine.",
+            "description[zh_CN]": "网络搜索使用的默认搜索引擎。空字符串时按系统语言自动回退默认引擎。",
+            "permissions": "readwrite",
+            "visibility": "public"
+        },
+        "customSearchEngineUrl": {
+            "value": "",
+            "serial": 0,
+            "flags": [],
+            "name": "Custom search engine URL",
+            "name[zh_CN]": "自定义搜索引擎地址",
+            "description": "Plain UTF-8 URL template used when defaultSearchEngine is \"Custom\". Must start with http:// or https:// and contain the keyword placeholder %0.",
+            "description[zh_CN]": "当默认搜索引擎为 Custom 时使用的明文 UTF-8 URL 模板，必须以 http:// 或 https:// 开头且包含关键词占位符 %0。",
+            "permissions": "readwrite",
+            "visibility": "public"
+        },
+        "enableFileSearch": {
+            "value": true,
+            "serial": 0,
+            "flags": [],
+            "name": "Enable file search",
+            "name[zh_CN]": "开启文件搜索",
+            "description": "Whether file search is enabled.",
+            "description[zh_CN]": "是否开启文件搜索。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "enableFolderSearch": {
+            "value": true,
+            "serial": 0,
+            "flags": [],
+            "name": "Enable folder search",
+            "name[zh_CN]": "开启文件夹搜索",
+            "description": "Whether folder search is enabled.",
+            "description[zh_CN]": "是否开启文件夹搜索。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "enableDocumentSearch": {
+            "value": true,
+            "serial": 0,
+            "flags": [],
+            "name": "Enable document search",
+            "name[zh_CN]": "开启文档搜索",
+            "description": "Whether document search is enabled.",
+            "description[zh_CN]": "是否开启文档搜索。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "enableVideoSearch": {
+            "value": true,
+            "serial": 0,
+            "flags": [],
+            "name": "Enable video search",
+            "name[zh_CN]": "开启视频搜索",
+            "description": "Whether video search is enabled.",
+            "description[zh_CN]": "是否开启视频搜索。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "enableAudioSearch": {
+            "value": true,
+            "serial": 0,
+            "flags": [],
+            "name": "Enable audio search",
+            "name[zh_CN]": "开启音频搜索",
+            "description": "Whether audio search is enabled.",
+            "description[zh_CN]": "是否开启音频搜索。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "enablePictureSearch": {
+            "value": true,
+            "serial": 0,
+            "flags": [],
+            "name": "Enable picture search",
+            "name[zh_CN]": "开启图片搜索",
+            "description": "Whether picture search is enabled.",
+            "description[zh_CN]": "是否开启图片搜索。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "enableSettingSearch": {
+            "value": true,
+            "serial": 0,
+            "flags": [],
+            "name": "Enable setting search",
+            "name[zh_CN]": "开启设置搜索",
+            "description": "Whether setting search is enabled.",
+            "description[zh_CN]": "是否开启设置搜索。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "enableAppSearch": {
+            "value": true,
+            "serial": 0,
+            "flags": [],
+            "name": "Enable application search",
+            "name[zh_CN]": "开启应用搜索",
+            "description": "Whether local application search is enabled.",
+            "description[zh_CN]": "是否开启本地应用搜索。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "enableAppStoreSearch": {
+            "value": true,
+            "serial": 0,
+            "flags": [],
+            "name": "Enable App Store search",
+            "name[zh_CN]": "开启应用商店搜索",
+            "description": "Whether App Store search is enabled.",
+            "description[zh_CN]": "是否开启应用商店搜索。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "enableWebSearch": {
+            "value": true,
+            "serial": 0,
+            "flags": [],
+            "name": "Enable web search",
+            "name[zh_CN]": "开启网络搜索",
+            "description": "Whether web search is enabled.",
+            "description[zh_CN]": "是否开启网络搜索。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "enableSemanticSearch": {
+            "value": true,
+            "serial": 0,
+            "flags": [],
+            "name": "Enable smart search",
+            "name[zh_CN]": "开启智能搜索",
+            "description": "Whether smart search is enabled.",
+            "description[zh_CN]": "是否开启智能搜索。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "tailerShowParentDir": {
+            "value": false,
+            "serial": 0,
+            "flags": [],
+            "name": "Show parent directory in tailer",
+            "name[zh_CN]": "拖尾显示上级目录",
+            "description": "Whether the parent directory is displayed in the search result tailer.",
+            "description[zh_CN]": "搜索结果拖尾是否显示上级目录。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "enableBestMatch": {
+            "value": true,
+            "serial": 0,
+            "flags": [],
+            "name": "Enable best match",
+            "name[zh_CN]": "开启最佳匹配",
+            "description": "Whether best match is enabled.",
+            "description[zh_CN]": "是否开启最佳匹配。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "bestMatchFirstItemLimit": {
+            "value": 30,
+            "serial": 0,
+            "flags": [],
+            "name": "Best match first item limit",
+            "name[zh_CN]": "最佳匹配首批数量阈值",
+            "description": "Number of results required before best match is shown.",
+            "description[zh_CN]": "最佳匹配显示所需的首批结果数量阈值。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "bestMatchFirstWaitTime": {
+            "value": 500,
+            "serial": 0,
+            "flags": [],
+            "name": "Best match first wait time",
+            "name[zh_CN]": "最佳匹配首批等待时间",
+            "description": "Wait time in milliseconds for best match results.",
+            "description[zh_CN]": "最佳匹配首批结果的等待时间，单位为毫秒。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "bestMatchMaxCount": {
+            "value": 4,
+            "serial": 0,
+            "flags": [],
+            "name": "Best match max count",
+            "name[zh_CN]": "最佳匹配最大数量",
+            "description": "Maximum number of best match items.",
+            "description[zh_CN]": "最佳匹配项的最大数量。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "enableExperiencePlan": {
+            "value": false,
+            "serial": 0,
+            "flags": [],
+            "name": "Enable search experience plan",
+            "name[zh_CN]": "开启搜索体验计划",
+            "description": "Whether the search experience plan is joined.",
+            "description[zh_CN]": "是否加入搜索体验计划。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        },
+        "authPromptDismissed": {
+            "value": false,
+            "serial": 0,
+            "flags": [],
+            "name": "Auth prompt dismissed",
+            "name[zh_CN]": "授权提示已关闭",
+            "description": "Whether the search authorization hint has been dismissed.",
+            "description[zh_CN]": "搜索授权提示是否已被关闭。",
+            "permissions": "readwrite",
+            "visibility": "private"
+        }
+    }
+}

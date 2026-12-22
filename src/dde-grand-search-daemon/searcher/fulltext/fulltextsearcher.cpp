@@ -5,17 +5,14 @@
 #include "fulltextsearcher.h"
 #include "fulltextworker.h"
 #include "global/builtinsearch.h"
-#include "configuration/configer.h"
+#include "global/grandsearchconfig.h"
+#include "global/searchconfigdefine.h"
 
 #include <dfm-search/dsearch_global.h>
-
-#include <DConfig>
 
 #include <QLoggingCategory>
 
 Q_DECLARE_LOGGING_CATEGORY(logDaemon)
-
-DCORE_USE_NAMESPACE
 
 using namespace GrandSearch;
 
@@ -34,13 +31,8 @@ bool FullTextSearcher::isActive() const
 {
     // Combination search is not supported for full-text search
     // (check from context - if typeKeywords exist, it's combination)
-    DConfig *dcfg = DConfig::create("org.deepin.dde.file-manager",
-                                    "org.deepin.dde.file-manager.search");
-    if (!dcfg)
-        return false;
-
-    bool enabled = dcfg->value("enableFullTextSearch", false).toBool();
-    delete dcfg;
+    auto *config = GrandSearchConfig::instance();
+    bool enabled = config->isFullTextSearchEnabled();
 
     if (!enabled) {
         qCDebug(logDaemon) << "FullTextSearcher inactive: full-text search disabled by DConfig";
@@ -53,8 +45,7 @@ bool FullTextSearcher::isActive() const
     }
 
     // Check if Document category is enabled
-    auto config = ConfigerIns->group(GRANDSEARCH_CLASS_FILE_DEEPIN);
-    if (!config->value(GRANDSEARCH_GROUP_FILE_DOCUMNET, false)) {
+    if (!config->isDocumentSearchEnabled()) {
         qCDebug(logDaemon) << "FullTextSearcher inactive: Document category not enabled";
         return false;
     }

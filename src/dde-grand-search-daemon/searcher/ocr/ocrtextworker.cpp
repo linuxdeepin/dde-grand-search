@@ -4,11 +4,8 @@
 
 #include "ocrtextworker_p.h"
 #include "global/builtinsearch.h"
-#include "configuration/configer.h"
 #include "searcher/file/filesearchutils.h"
 #include "global/searchhelper.h"
-
-#include <DConfig>
 
 #include <QStandardPaths>
 #include <QLoggingCategory>
@@ -40,10 +37,6 @@ DFMSEARCH::SearchOptions OcrTextWorkerPrivate::createSearchOptions() const
 
     SearchOptions options;
     options.setSearchPath(QDir::homePath());
-
-    auto config = Configer::instance()->group(GRANDSEARCH_BLACKLIST_GROUP);
-    auto blacklist = config->value(GRANDSEARCH_BLACKLIST_PATH, QStringList());
-    options.setSearchExcludedPaths(blacklist);
 
     options.setSearchMethod(SearchMethod::Indexed);
     options.setMaxResults(MAX_SEARCH_NUM);

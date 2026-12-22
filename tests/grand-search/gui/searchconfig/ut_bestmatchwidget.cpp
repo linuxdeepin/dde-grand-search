@@ -4,14 +4,12 @@
 
 #include "gui/searchconfig/bestmatchwidget.h"
 #include "gui/searchconfig/switchwidget/switchwidget.h"
-#include "business/config/searchconfig.h"
+#include "global/grandsearchconfig.h"
+#include "global/searchconfigdefine.h"
 
 #include "stubext.h"
 
 #include <gtest/gtest.h>
-
-#include <QFileInfo>
-#include <QDir>
 
 using namespace testing;
 using namespace GrandSearch;
@@ -41,19 +39,22 @@ TEST(BestMatchWidgetTest, onSwitchStateChanged)
 
     stub_ext::StubExt stu;
 
+    bool ut_call_setValue = false;
+    stu.set_lamda(&GrandSearchConfig::setValue,
+                  [&](GrandSearchConfig *, const QString &, const QString &, const QVariant &) -> bool {
+                      ut_call_setValue = true;
+                      return true;
+                  });
+
     SwitchWidget *switchWidget = new SwitchWidget;
+    switchWidget->setProperty("configKey", GRANDSEARCH_KEY_ENABLE_BEST_MATCH);
     stu.set_lamda(&QObject::sender, [&]() {
         return switchWidget;
     });
 
-    bool ut_call_setConfig = false;
-    stu.set_lamda(&SearchConfig::setConfig, [&]() {
-        ut_call_setConfig = true;
-    });
-
     w.onSwitchStateChanged(true);
 
-    EXPECT_TRUE(ut_call_setConfig);
+    EXPECT_TRUE(ut_call_setValue);
 
     delete switchWidget;
 }

@@ -13,8 +13,6 @@
 
 #include "business/dbus/indexstatusmonitor.h"
 
-namespace Dtk { namespace Core { class DConfig; } }
-
 namespace Dtk { namespace Widget { class DSpinner; class DIconButton; } }
 
 class QTimer;
@@ -117,7 +115,6 @@ private:
     Dtk::Widget::DIconButton *m_iconButton = nullptr;
     Dtk::Widget::DTipLabel *m_contentLabel = nullptr;
     IconButton *m_closeButton = nullptr;
-    Dtk::Core::DConfig *m_searchDConfig = nullptr;
     IndexStatusMonitor *m_indexMonitor = nullptr;
     QTimer *m_refreshTimer = nullptr;   // 信号驱动的显示刷新防抖定时器（单发，尾沿合并）
 

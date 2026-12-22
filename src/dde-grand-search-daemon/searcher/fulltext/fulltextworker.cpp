@@ -4,7 +4,8 @@
 
 #include "fulltextworker_p.h"
 #include "global/builtinsearch.h"
-#include "configuration/configer.h"
+#include "global/grandsearchconfig.h"
+#include "global/searchconfigdefine.h"
 
 #include <QStandardPaths>
 #include <QLoggingCategory>
@@ -23,8 +24,8 @@ FullTextWorkerPrivate::FullTextWorkerPrivate(FullTextWorker *qq)
     qCDebug(logDaemon) << "FullTextWorkerPrivate constructor called";
     m_searchPath = QDir::homePath();
 
-    auto config = ConfigerIns->group(GRANDSEARCH_CLASS_FILE_DEEPIN);
-    m_fileGroupEnabled = config->value(GRANDSEARCH_GROUP_FILE, false);
+    auto *config = GrandSearchConfig::instance();
+    m_fileGroupEnabled = config->isFileSearchEnabled();
     qCDebug(logDaemon) << "FullText file group enabled:" << m_fileGroupEnabled;
 }
 
@@ -41,10 +42,6 @@ bool FullTextWorkerPrivate::doSearch()
 
     SearchOptions options;
     options.setSearchPath(m_searchPath);
-
-    auto config = Configer::instance()->group(GRANDSEARCH_BLACKLIST_GROUP);
-    auto blacklist = config->value(GRANDSEARCH_BLACKLIST_PATH, QStringList());
-    options.setSearchExcludedPaths(blacklist);
 
     options.setSearchMethod(SearchMethod::Indexed);
     options.setMaxResults(MAX_SEARCH_NUM_GROUP);

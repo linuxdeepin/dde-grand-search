@@ -5,16 +5,17 @@
 #ifndef SEMANTICSEARCHWIDGET_H
 #define SEMANTICSEARCHWIDGET_H
 
-#include <DWidget>
-#include <DSwitchButton>
+#include "roundedbackground.h"
 
-namespace Dtk { namespace Core { class DConfig; } }
+#include <DSwitchButton>
 
 namespace GrandSearch {
 
+class ConfigChangeDebouncer;
+
 class TipsLabel;
 
-class SemanticSearchWidget : public Dtk::Widget::DWidget
+class SemanticSearchWidget : public RoundedBackground
 {
     Q_OBJECT
 public:
@@ -23,17 +24,16 @@ public:
 
 private slots:
     void onSwitchToggled(bool checked);
-    void onFileIndexChanged(const QString &key);
+    void onConfigChanged(const QString &config, const QString &key);
 
 private:
     void initUi();
     void initConnect();
-    bool isFileIndexSearchEnabled() const;
-    void setFileIndexSearchEnabled(bool enabled);
+    void refreshFromConfig();
 
 private:
     DTK_WIDGET_NAMESPACE::DSwitchButton *m_switchBtn = nullptr;
-    Dtk::Core::DConfig *m_searchDConfig = nullptr;
+    ConfigChangeDebouncer *m_refresher = nullptr;
 };
 
 }

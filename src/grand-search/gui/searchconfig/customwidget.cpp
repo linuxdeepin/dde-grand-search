@@ -5,7 +5,6 @@
 #include "customwidget.h"
 #include "switchwidget/switchwidget.h"
 #include "gui/datadefine.h"
-#include "business/config/searchconfig.h"
 #include "utils/utils.h"
 #include "global/builtinsearch.h"
 #include "global/searchconfigdefine.h"
@@ -60,18 +59,4 @@ CustomWidget::CustomWidget(QWidget *parent)
 
 CustomWidget::~CustomWidget()
 {
-    m_switchWidgets.clear();
-}
-
-void CustomWidget::onSwitchStateChanged(const bool checked)
-{
-    QObject *obj = sender();
-    SwitchWidget *switchWidget = static_cast<SwitchWidget *>(obj);
-
-    if (switchWidget) {
-        QString group = switchWidget->property(GRANDSEARCH_CUSTOM_GROUP).toString();
-        qCDebug(logGrandSearch) << "Custom search configuration changed - Group:" << group
-                                << "Enabled:" << checked;
-        SearchConfig::instance()->setConfig(GRANDSEARCH_CUSTOM_GROUP, group, checked);
-    }
 }

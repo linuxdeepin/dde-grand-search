@@ -5,18 +5,16 @@
 #include "semanticsearcher.h"
 #include "semanticworker.h"
 #include "global/builtinsearch.h"
-#include "configuration/configer.h"
+#include "global/grandsearchconfig.h"
+#include "global/searchconfigdefine.h"
 
 #include <dfm-search/dsearch_global.h>
-
-#include <DConfig>
 
 #include <QLoggingCategory>
 
 Q_DECLARE_LOGGING_CATEGORY(logDaemon)
 
 DFM_SEARCH_USE_NS
-DCORE_USE_NAMESPACE
 
 using namespace GrandSearch;
 
@@ -33,21 +31,15 @@ QString SemanticSearcher::name() const
 
 bool SemanticSearcher::isActive() const
 {
-    DConfig *dcfg = DConfig::create("org.deepin.dde.file-manager", "org.deepin.dde.file-manager.search");
-    if (!dcfg) {
-        qCDebug(logDaemon) << "SemanticSearcher inactive: failed to create DConfig";
-        return false;
-    }
-
-    bool enabled = dcfg->value("enableFileIndexSearch").toBool() && DFMSEARCH::Global::isFileNameIndexReadyForSearch();
-    delete dcfg;
+    auto *config = GrandSearchConfig::instance();
+    bool enabled = config->isFileIndexSearchEnabled()
+            && DFMSEARCH::Global::isFileNameIndexReadyForSearch();
     if (!enabled) {
         qCDebug(logDaemon) << "SemanticSearcher inactive: file index search not enabled or index not ready";
         return false;
     }
 
-    auto config = ConfigerIns->group(GRANDSEARCH_SEMANTIC_GROUP);
-    if (!config->value(GRANDSEARCH_SEMANTIC_ENABLED, true)) {
+    if (!config->isSemanticSearchEnabled()) {
         qCDebug(logDaemon) << "SemanticSearcher inactive: semantic search disabled in configuration";
         return false;
     }

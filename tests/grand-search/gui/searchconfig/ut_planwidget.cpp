@@ -4,7 +4,7 @@
 
 #include "gui/searchconfig/planwidget.h"
 #include "gui/searchconfig/switchwidget/switchwidget.h"
-#include "business/config/searchconfig.h"
+#include "global/grandsearchconfig.h"
 
 #include "stubext.h"
 
@@ -36,19 +36,21 @@ TEST(PlanWidgetTest, onSwitchStateChanged)
 
     stub_ext::StubExt stu;
 
+    bool ut_call_setValue = false;
+    stu.set_lamda(&GrandSearchConfig::setValue,
+                  [&](GrandSearchConfig *, const QString &, const QString &, const QVariant &) -> bool {
+                      ut_call_setValue = true;
+                      return true;
+                  });
+
     SwitchWidget *switchWidget = new SwitchWidget;
     stu.set_lamda(&QObject::sender, [&]() {
         return switchWidget;
     });
 
-    bool ut_call_setConfig = false;
-    stu.set_lamda(&SearchConfig::setConfig, [&]() {
-        ut_call_setConfig = true;
-    });
-
     w.onSwitchStateChanged(true);
 
-    EXPECT_TRUE(ut_call_setConfig);
+    EXPECT_TRUE(ut_call_setValue);
 
     delete switchWidget;
 }

@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "configwidget.h"
-#include "business/config/searchconfig.h"
 #include "global/builtinsearch.h"
 #include "scopewidget.h"
 #include "customwidget.h"

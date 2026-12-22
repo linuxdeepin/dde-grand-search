@@ -15,6 +15,8 @@
 
 namespace GrandSearch {
 
+class ConfigChangeDebouncer;
+
 class TailerWidget : public Dtk::Widget::DWidget
 {
     Q_OBJECT
@@ -29,12 +31,17 @@ public:
 
 private slots:
     void onCheckBoxStateChanged(int index, bool checked);
+    void onConfigChanged(const QString &config, const QString &key);
+
+private:
+    void refreshFromConfig();
 
 private:
     QVBoxLayout *m_mainLayout = nullptr;
     QLabel *m_groupLabel = nullptr;
     QLabel *m_contentLabel = nullptr;
     CheckBoxWidget *m_checkBoxWidget = nullptr;
+    ConfigChangeDebouncer *m_refresher = nullptr;
 };
 
 }

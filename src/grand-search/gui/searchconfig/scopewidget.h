@@ -13,6 +13,8 @@
 
 namespace GrandSearch {
 
+class ConfigChangeDebouncer;
+
 class SwitchWidget;
 class ScopeWidget : public Dtk::Widget::DWidget
 {
@@ -23,19 +25,22 @@ public:
 
 private slots:
     void onSwitchStateChanged(const bool checked);
+    void onConfigChanged(const QString &config, const QString &key);
 
 private:
     void updateIcons();
     bool isValid(const QString &item);
+    void refreshFromConfig();
 
 private:
     QVBoxLayout *m_mainLayout = nullptr;
     QLabel *m_groupLabel = nullptr;
 
-    QHash<QString, QString> m_groupName;        // <searchGroupName, displayGroupName>
+    QHash<QString, QString> m_groupName;        // <configKey, displayGroupName>
     QList<SwitchWidget*> m_switchWidgets;
 
     QStringList m_displayIcons;                 // 显示图标
+    ConfigChangeDebouncer *m_refresher = nullptr;
 };
 
 }

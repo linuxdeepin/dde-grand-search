@@ -6,6 +6,8 @@
 #include "searchergroup_p.h"
 #include "ocr/ocrtextsearcher.h"
 #include "fulltext/fulltextsearcher.h"
+#include "global/builtinsearch.h"
+#include "global/grandsearchconfig.h"
 
 #include <QDebug>
 #include <QLoggingCategory>
@@ -172,6 +174,30 @@ Searcher *SearcherGroup::searcher(const QString &name) const
         qCDebug(logDaemon) << "Searcher not found:" << name;
         return nullptr;
     }
+}
+
+bool SearcherGroup::isSearcherEnabled(const QString &name) const
+{
+    auto *config = GrandSearchConfig::instance();
+
+    if (name == QLatin1String(GRANDSEARCH_CLASS_FILE_DEEPIN)) {
+        return config->isFileSearchEnabled()
+                || config->isFolderSearchEnabled()
+                || config->isDocumentSearchEnabled()
+                || config->isVideoSearchEnabled()
+                || config->isAudioSearchEnabled()
+                || config->isPictureSearchEnabled();
+    }
+    if (name == QLatin1String(GRANDSEARCH_CLASS_APP_DESKTOP))
+        return config->isAppSearchEnabled();
+    if (name == QLatin1String(GRANDSEARCH_CLASS_APPSTORE))
+        return config->isAppStoreSearchEnabled();
+    if (name == QLatin1String(GRANDSEARCH_CLASS_SETTING_CONTROLCENTER))
+        return config->isSettingSearchEnabled();
+    if (name == QLatin1String(GRANDSEARCH_CLASS_WEB_STATICTEXT))
+        return config->isWebSearchEnabled();
+
+    return true;
 }
 
 void SearcherGroup::dormancy()

@@ -18,7 +18,8 @@ TEST(IndexWidgetText, constructor)
 
     EXPECT_TRUE(indexWidget->m_mainLayout);
     EXPECT_TRUE(indexWidget->m_groupLabel);
-    EXPECT_TRUE(indexWidget->m_blackListWidget);
+    EXPECT_TRUE(indexWidget->m_semanticSearchWidget);
+    EXPECT_TRUE(indexWidget->m_indexScopeWidget);
 
     delete indexWidget;
 }

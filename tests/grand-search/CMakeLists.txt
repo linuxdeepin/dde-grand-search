@@ -36,6 +36,7 @@ find_package(PkgConfig REQUIRED)
 find_package(${DTK_WIDGET_PKG} REQUIRED)
 find_package(${DTK_GUI_PKG} REQUIRED)
 find_package(${DTK_CMAKE_PKG} REQUIRED)
+find_package(dfm${DTK_VERSION_MAJOR}-search REQUIRED)
 find_package(${QT_NS} COMPONENTS
     Core
     Gui
@@ -91,6 +92,7 @@ target_link_libraries(${BIN_NAME} PRIVATE
     ${Qt_LIBS}
     ${DtkWidget_LIBRARIES}
     ${DtkGUI_LIBRARIES}
+    dfm${DTK_VERSION_MAJOR}-search
     ${GTEST_LIBRARIES}
     ${QT_NS}::Test
     ${GIO_LIB_LIBRARIES}

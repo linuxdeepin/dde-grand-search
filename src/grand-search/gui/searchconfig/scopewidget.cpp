@@ -1,11 +1,12 @@
 // SPDX-FileCopyrightText: 2021 - 2026 UnionTech Software Technology Co., Ltd.
+#include "configchangedebouncer.h"
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "scopewidget.h"
 #include "global/builtinsearch.h"
 #include "global/searchconfigdefine.h"
-#include "business/config/searchconfig.h"
+#include "global/grandsearchconfig.h"
 #include "switchwidget/switchwidget.h"
 #include "gui/datadefine.h"
 #include "utils/utils.h"
@@ -17,6 +18,7 @@
 #include <QFont>
 #include <QDir>
 #include <QSettings>
+#include <QSignalBlocker>
 #include <QVBoxLayout>
 #include <QLoggingCategory>
 
@@ -30,6 +32,8 @@ ScopeWidget::ScopeWidget(QWidget *parent)
 {
     qCDebug(logGrandSearch) << "Creating ScopeWidget";
 
+    m_refresher = new ConfigChangeDebouncer(this, [this]() { refreshFromConfig(); });
+
     m_groupLabel = new QLabel(tr("Search contents"), this);
     DFontSizeManager::instance()->bind(m_groupLabel, DFontSizeManager::T5, QFont::Bold);
 
@@ -39,50 +43,60 @@ ScopeWidget::ScopeWidget(QWidget *parent)
 
     m_mainLayout->addWidget(m_groupLabel);
 
-    m_groupName = { {GRANDSEARCH_GROUP_APP, GroupName_App}
-                    , {GRANDSEARCH_GROUP_APPSTORE, GroupName_AppStore}
-                    , {GRANDSEARCH_GROUP_SETTING, GroupName_Setting}
-                    , {GRANDSEARCH_GROUP_FILE_VIDEO, GroupName_Video}
-                    , {GRANDSEARCH_GROUP_FILE_AUDIO, GroupName_Audio}
-                    , {GRANDSEARCH_GROUP_FILE_PICTURE, GroupName_Picture}
-                    , {GRANDSEARCH_GROUP_FILE_DOCUMNET, GroupName_Document}
-                    , {GRANDSEARCH_GROUP_FOLDER, GroupName_Folder}
-                    , {GRANDSEARCH_GROUP_FILE, GroupName_File}
-                    , {GRANDSEARCH_GROUP_WEB, GroupName_Web}
+    m_groupName = { {GRANDSEARCH_KEY_ENABLE_APP_SEARCH, GroupName_App}
+                    , {GRANDSEARCH_KEY_ENABLE_APPSTORE_SEARCH, GroupName_AppStore}
+                    , {GRANDSEARCH_KEY_ENABLE_SETTING_SEARCH, GroupName_Setting}
+                    , {GRANDSEARCH_KEY_ENABLE_VIDEO_SEARCH, GroupName_Video}
+                    , {GRANDSEARCH_KEY_ENABLE_AUDIO_SEARCH, GroupName_Audio}
+                    , {GRANDSEARCH_KEY_ENABLE_PICTURE_SEARCH, GroupName_Picture}
+                    , {GRANDSEARCH_KEY_ENABLE_DOCUMENT_SEARCH, GroupName_Document}
+                    , {GRANDSEARCH_KEY_ENABLE_FOLDER_SEARCH, GroupName_Folder}
+                    , {GRANDSEARCH_KEY_ENABLE_FILE_SEARCH, GroupName_File}
+                    , {GRANDSEARCH_KEY_ENABLE_WEB_SEARCH, GroupName_Web}
                   };
 
     QStringList displayOrder;
-    displayOrder << GRANDSEARCH_GROUP_FILE << GRANDSEARCH_GROUP_FOLDER << GRANDSEARCH_GROUP_FILE_DOCUMNET
-                 << GRANDSEARCH_GROUP_APP << GRANDSEARCH_GROUP_APPSTORE << GRANDSEARCH_GROUP_SETTING << GRANDSEARCH_GROUP_FILE_VIDEO
-                 << GRANDSEARCH_GROUP_FILE_AUDIO << GRANDSEARCH_GROUP_FILE_PICTURE << GRANDSEARCH_GROUP_WEB;
+    displayOrder << GRANDSEARCH_KEY_ENABLE_FILE_SEARCH
+                 << GRANDSEARCH_KEY_ENABLE_FOLDER_SEARCH
+                 << GRANDSEARCH_KEY_ENABLE_DOCUMENT_SEARCH
+                 << GRANDSEARCH_KEY_ENABLE_APP_SEARCH
+                 << GRANDSEARCH_KEY_ENABLE_APPSTORE_SEARCH
+                 << GRANDSEARCH_KEY_ENABLE_SETTING_SEARCH
+                 << GRANDSEARCH_KEY_ENABLE_VIDEO_SEARCH
+                 << GRANDSEARCH_KEY_ENABLE_AUDIO_SEARCH
+                 << GRANDSEARCH_KEY_ENABLE_PICTURE_SEARCH
+                 << GRANDSEARCH_KEY_ENABLE_WEB_SEARCH;
 
-    m_displayIcons = QStringList{"filesearch", "foldersearch", "documentsearch", "appsearch", "deepin-app-store", "settingsearch"
-                             , "videosearch", "audiosearch", "picturesearch", "websearch"};
+    m_displayIcons = QStringList{"filesearch", "foldersearch", "documentsearch", "appsearch", "appstoresearch"
+                             ,"settingsearch", "videosearch", "audiosearch", "picturesearch", "websearch"};
 
     // 如果控制中心提供的设置搜索插件不存在，则从配置界面删除
     if (!isValid(GRANDSEARCH_CLASS_SETTING_CONTROLCENTER)) {
-        m_groupName.remove(GRANDSEARCH_GROUP_SETTING);
-        displayOrder.removeOne(GRANDSEARCH_GROUP_SETTING);
+        m_groupName.remove(GRANDSEARCH_KEY_ENABLE_SETTING_SEARCH);
+        displayOrder.removeOne(GRANDSEARCH_KEY_ENABLE_SETTING_SEARCH);
         m_displayIcons.removeOne("settingsearch");
     }
 
     Q_ASSERT(displayOrder.count() == m_displayIcons.count());
 
+    auto *config = GrandSearchConfig::instance();
     for (int i = 0; i < displayOrder.count(); ++i) {
-        const QString &serachGroupy = displayOrder.at(i);
-        bool enable = SearchConfig::instance()->getConfig(GRANDSEARCH_SEARCH_GROUP, serachGroupy, true).toBool();
+        const QString &configKey = displayOrder.at(i);
+        bool enable = config->value(GRANDSEARCH_CONFIG_NAME, configKey).toBool();
         SwitchWidget *switchWidget = new SwitchWidget(this);
         switchWidget->setFixedSize(SWITCHWIDGETWIDTH, SWITCHWIDGETHEIGHT);
         switchWidget->setEnableBackground(true);
-        switchWidget->setTitle(m_groupName.value(serachGroupy));
+        switchWidget->setTitle(m_groupName.value(configKey));
         switchWidget->setChecked(enable);
-        switchWidget->setProperty(GRANDSEARCH_SEARCH_GROUP, serachGroupy);
+        switchWidget->setProperty(GRANDSEARCH_CONFIG_KEY_PROPERTY, configKey);
 
         m_mainLayout->addWidget(switchWidget);
         m_switchWidgets.append(switchWidget);
 
         connect(switchWidget, &SwitchWidget::checkedChanged, this, &ScopeWidget::onSwitchStateChanged);
     }
+
+    connect(config, &GrandSearchConfig::valueChanged, this, &ScopeWidget::onConfigChanged);
 
     setLayout(m_mainLayout);
     updateIcons();
@@ -103,10 +117,37 @@ void ScopeWidget::onSwitchStateChanged(const bool checked)
     SwitchWidget *switchWidget = static_cast<SwitchWidget *>(obj);
 
     if (switchWidget) {
-        QString group = switchWidget->property(GRANDSEARCH_SEARCH_GROUP).toString();
-        qCDebug(logGrandSearch) << "Search group configuration changed - Group:" << group
+        QString key = switchWidget->property(GRANDSEARCH_CONFIG_KEY_PROPERTY).toString();
+        qCDebug(logGrandSearch) << "Search group configuration changed - Key:" << key
                                 << "Enabled:" << checked;
-        SearchConfig::instance()->setConfig(GRANDSEARCH_SEARCH_GROUP, group, checked);
+        GrandSearchConfig::instance()->setValue(GRANDSEARCH_CONFIG_NAME, key, checked);
+    }
+}
+
+void ScopeWidget::onConfigChanged(const QString &config, const QString &key)
+{
+    if (config != QLatin1String(GRANDSEARCH_CONFIG_NAME))
+        return;
+    if (!m_groupName.contains(key))
+        return;
+
+    if (m_refresher)
+        m_refresher->trigger();
+}
+
+
+void ScopeWidget::refreshFromConfig()
+{
+    auto *config = GrandSearchConfig::instance();
+    for (SwitchWidget *switchWidget : m_switchWidgets) {
+        if (!switchWidget)
+            continue;
+        const QString key = switchWidget->property(GRANDSEARCH_CONFIG_KEY_PROPERTY).toString();
+        const bool enable = config->value(GRANDSEARCH_CONFIG_NAME, key).toBool();
+        if (switchWidget->checked() != enable) {
+            QSignalBlocker blocker(switchWidget);
+            switchWidget->setChecked(enable);
+        }
     }
 }
 

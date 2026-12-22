@@ -34,10 +34,10 @@ public:
 
     QAtomicInteger<bool> m_missionIdChanged = true;
     MatchedItemMap m_cacheItems;
-    bool m_enableBestMatch = true;
-    int m_firstItemLimit = 30;
-    int m_firstWaitTime = 500;
-    int m_bestItemMaxCount = 4;
+    bool m_enableBestMatch = false;
+    int m_firstItemLimit = 0;
+    int m_firstWaitTime = 0;
+    int m_bestItemMaxCount = 0;
     QSharedPointer<QTimer> m_waitTimer = nullptr;
 
     DaemonGrandSearchInterface *m_daemonDbus = nullptr;

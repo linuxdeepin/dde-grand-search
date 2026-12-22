@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "indexwidget.h"
-#include "blacklistwidget.h"
+#include "indexscopewidget.h"
 #include "semanticsearchwidget.h"
 
 #include <DFontSizeManager>
@@ -27,13 +27,13 @@ IndexWidget::IndexWidget(QWidget *parent)
     m_mainLayout->setSpacing(10);
 
     m_semanticSearchWidget = new SemanticSearchWidget(this);
-    m_blackListWidget = new BlackListWidget(this);
+    m_indexScopeWidget = new IndexScopeWidget(this);
     m_groupLabel = new QLabel(tr("Index"), this);
     DFontSizeManager::instance()->bind(m_groupLabel, DFontSizeManager::T5, QFont::Bold);
 
     m_mainLayout->addWidget(m_groupLabel);
     m_mainLayout->addWidget(m_semanticSearchWidget);
-    m_mainLayout->addWidget(m_blackListWidget);
+    m_mainLayout->addWidget(m_indexScopeWidget);
 
     qCDebug(logGrandSearch) << "IndexWidget created successfully";
 }

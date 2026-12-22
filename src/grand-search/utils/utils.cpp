@@ -13,6 +13,7 @@ extern "C" {
 
 #include "global/builtinsearch.h"
 #include "global/searchhelper.h"
+#include "global/searchconfigdefine.h"
 #include "global/commontools.h"
 #include "business/config/accessrecord/accessrecord.h"
 
@@ -35,7 +36,10 @@ extern "C" {
 #include <QDateTime>
 #include <QIcon>
 #include <QApplication>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLoggingCategory>
+#include <QProcess>
 
 Q_DECLARE_LOGGING_CATEGORY(logGrandSearch)
 
@@ -1170,6 +1174,26 @@ bool Utils::isWayland()
     static bool wayland = QApplication::platformName() == "wayland";
 
     return wayland;
+}
+
+QStringList Utils::fileManagerSearchSettingsCommand()
+{
+    QJsonObject paramObj;
+    paramObj.insert("group", GRANDSEARCH_FILE_MANAGER_SEARCH_SETTING_GROUP);
+    QJsonObject argsObj;
+    argsObj.insert("action", "settings");
+    argsObj.insert("params", paramObj);
+    return { "file-manager.sh",
+             "--event",
+             QJsonDocument(argsObj).toJson(QJsonDocument::Compact) };
+}
+
+void Utils::openFileManagerSearchSettings()
+{
+    const QStringList cmd = fileManagerSearchSettingsCommand();
+    if (cmd.isEmpty())
+        return;
+    QProcess::startDetached(cmd.value(0), cmd.mid(1));
 }
 
 void Utils::notifyMessage(const QString &title, const QString &msg,
