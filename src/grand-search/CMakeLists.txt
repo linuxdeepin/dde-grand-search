@@ -184,18 +184,12 @@ set(GUISRC
     gui/searchconfig/comboboxwidget/comboboxwidget.cpp
     gui/searchconfig/bestmatchwidget.cpp
     gui/searchconfig/bestmatchwidget.h
-    gui/searchconfig/blacklistview/blacklistview.h
-    gui/searchconfig/blacklistview/blacklistview.cpp
-    gui/searchconfig/blacklistview/blacklistmodel.cpp
-    gui/searchconfig/blacklistview/blacklistmodel.h
-    gui/searchconfig/blacklistview/blacklistdelegate.cpp
-    gui/searchconfig/blacklistview/blacklistdelegate.h
-    gui/searchconfig/blacklistview/deletedialog.cpp
-    gui/searchconfig/blacklistview/deletedialog.h
-    gui/searchconfig/blacklistwidget.cpp
-    gui/searchconfig/blacklistwidget.h
     gui/searchconfig/indexwidget.cpp
     gui/searchconfig/indexwidget.h
+    gui/searchconfig/indexscopewidget.cpp
+    gui/searchconfig/indexscopewidget.h
+    gui/searchconfig/configchangedebouncer.cpp
+    gui/searchconfig/configchangedebouncer.h
     gui/searchconfig/semanticsearchwidget.cpp
     gui/searchconfig/semanticsearchwidget.h
     gui/searchconfig/roundedbackground.h
@@ -221,9 +215,6 @@ set(BUSINESSSRC
     business/matchresult/matchcontroller_p.h
     business/matchresult/matchcontroller.h
     business/matchresult/matchcontroller.cpp
-    # 配置读写
-    business/config/searchconfig.cpp
-    business/config/searchconfig.h
     # 访问记录
     business/config/accessrecord/accessrecord.h
     business/config/accessrecord/accessrecord.cpp

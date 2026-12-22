@@ -23,9 +23,6 @@ public:
     explicit CustomWidget(QWidget *parent = nullptr);
     ~CustomWidget();
 
-private slots:
-    void onSwitchStateChanged(const bool checked);
-
 private:
     QVBoxLayout *m_mainLayout = nullptr;
     QLabel *m_groupLabel = nullptr;
@@ -34,11 +31,6 @@ private:
     BestMatchWidget *m_bestMatchWidget = nullptr;
     SearchEngineWidget *m_searchEngineWidget = nullptr;
     QVBoxLayout *m_innerLayout = nullptr;
-
-    QHash<QString, QString> m_groupName;        // <searchGroupName, displayGroupName>
-    QList<SwitchWidget*> m_switchWidgets;
-
-    QStringList m_displayIcons;                 // 显示图标
 };
 
 }

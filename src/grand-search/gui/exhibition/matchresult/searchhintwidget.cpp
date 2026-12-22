@@ -4,14 +4,13 @@
 
 #include "searchhintwidget.h"
 #include "gui/iconbutton.h"
-#include "business/config/searchconfig.h"
 #include "business/dbus/indexstatusmonitor.h"
+#include "global/grandsearchconfig.h"
 #include "global/searchconfigdefine.h"
 #include "utils/utils.h"
 
 #include <dfm-search/dsearch_global.h>
 
-#include <DConfig>
 #include <DDciIcon>
 #include <DFontSizeManager>
 #include <DHorizontalLine>
@@ -19,25 +18,15 @@
 #include <DSpinner>
 
 #include <QFontMetrics>
-#include <QJsonDocument>
-#include <QJsonObject>
 #include <QLoggingCategory>
 #include <QLocale>
-#include <QProcess>
 #include <QTimer>
 
 Q_DECLARE_LOGGING_CATEGORY(logGrandSearch)
 
 DWIDGET_USE_NAMESPACE
-DCORE_USE_NAMESPACE
 using namespace GrandSearch;
 
-inline constexpr char kCfgAppId[] { "org.deepin.dde.file-manager" };
-inline constexpr char kSearchCfgPath[] { "org.deepin.dde.file-manager.search" };
-inline constexpr char kEnableFileIndexSearch[] { "enableFileIndexSearch" };
-inline constexpr char kEnableFullTextSearch[] { "enableFullTextSearch" };
-inline constexpr char kEnableOcrTextSearch[] { "enableOcrTextSearch" };
-inline constexpr char kSearchSettingGroup[] { "10_advance.00_search" };
 inline constexpr int kMargin { 20 };
 
 // 索引状态信号驱动的显示刷新防抖窗口（ms）：该窗口内连续到达的信号只执行最后一次刷新
@@ -52,26 +41,9 @@ inline constexpr QLatin1String kStateWaitingPowerSave { "WaitingPowerSave" };
 inline constexpr QLatin1String kStateWaitingIdle { "WaitingIdle" };
 inline constexpr QLatin1String kStateWaitingUpgrade { "WaitingUpgrade" };
 
-// 跳转文管搜索设置页的命令
-static QStringList searchSettingCommand()
-{
-    QJsonObject paramObj;
-    paramObj.insert("group", kSearchSettingGroup);
-    QJsonObject argsObj;
-    argsObj.insert("action", "settings");
-    argsObj.insert("params", paramObj);
-    return { "file-manager.sh",
-             "--event",
-             QJsonDocument(argsObj).toJson(QJsonDocument::Compact) };
-}
-
 SearchHintWidget::SearchHintWidget(QWidget *parent)
     : DWidget(parent)
 {
-    m_searchDConfig = DConfig::create(kCfgAppId, kSearchCfgPath);
-    if (!m_searchDConfig)
-        qCWarning(logGrandSearch) << "Failed to create DConfig for file manager search";
-
     m_indexMonitor = new IndexStatusMonitor(this);
 
     // 信号驱动的显示刷新防抖：单发定时器，每次状态信号重启计时，停歇后统一刷新
@@ -90,13 +62,12 @@ SearchHintWidget::SearchHintWidget(QWidget *parent)
 
 SearchHintWidget::~SearchHintWidget()
 {
-    delete m_searchDConfig;
 }
 
 bool SearchHintWidget::shouldShowAuthHint() const
 {
     // 用户已关闭过授权提示，不再显示
-    if (SearchConfig::instance()->getConfig(GRANDSEARCH_AUTHPROMPT_GROUP, GRANDSEARCH_AUTHPROMPT_DISMISSED, false).toBool())
+    if (GrandSearchConfig::instance()->isAuthPromptDismissed())
         return false;
 
     // 文件索引已开启时无需提示
@@ -108,17 +79,14 @@ bool SearchHintWidget::shouldShowAuthHint() const
 
 void SearchHintWidget::setSearchindexesEnable()
 {
-    if (!m_searchDConfig)
-        return;
-
-    m_searchDConfig->setValue(kEnableFileIndexSearch, true);
-    m_searchDConfig->setValue(kEnableFullTextSearch, true);
-    m_searchDConfig->setValue(kEnableOcrTextSearch, true);
-
-    SearchConfig::instance()->setConfig(GRANDSEARCH_SEMANTIC_GROUP, GRANDSEARCH_SEMANTIC_ENABLED, true);
+    auto *config = GrandSearchConfig::instance();
+    config->setFileIndexSearchEnabled(true);
+    config->setFullTextSearchEnabled(true);
+    config->setOcrTextSearchEnabled(true);
+    config->setSemanticSearchEnabled(true);
 
     const QStringList actions = { "view-index-status", tr("View index status") };
-    const QStringList cmdShowSettings = searchSettingCommand();
+    const QStringList cmdShowSettings = Utils::fileManagerSearchSettingsCommand();
     QVariantMap hints = { { "x-deepin-action-view-index-status", cmdShowSettings } };
     Utils::notifyMessage(tr("Smart search"),
                          tr("Indexing is in progress. You can check the index status in file manager settings."),
@@ -127,8 +95,7 @@ void SearchHintWidget::setSearchindexesEnable()
 
 void SearchHintWidget::openSearchSettingPage() const
 {
-    const QStringList cmdShowSettings = searchSettingCommand();
-    QProcess::startDetached(cmdShowSettings.value(0), cmdShowSettings.mid(1));
+    Utils::openFileManagerSearchSettings();
 }
 
 QStringList SearchHintWidget::disabledSearchModes() const
@@ -146,23 +113,23 @@ QStringList SearchHintWidget::disabledSearchModes() const
 
 bool SearchHintWidget::isFileIndexSearchEnabled() const
 {
-    return m_searchDConfig && m_searchDConfig->value(kEnableFileIndexSearch, false).toBool();
+    return GrandSearchConfig::instance()->isFileIndexSearchEnabled();
 }
 
 bool SearchHintWidget::isFullTextSearchEnabled() const
 {
-    return m_searchDConfig && m_searchDConfig->value(kEnableFullTextSearch, false).toBool();
+    return GrandSearchConfig::instance()->isFullTextSearchEnabled();
 }
 
 bool SearchHintWidget::isOcrTextSearchEnabled() const
 {
-    return m_searchDConfig && m_searchDConfig->value(kEnableOcrTextSearch, false).toBool();
+    return GrandSearchConfig::instance()->isOcrTextSearchEnabled();
 }
 
 bool SearchHintWidget::isSemanticSearchEnabled() const
 {
     // 智能搜索需同时满足自身配置开启和文件索引开启
-    bool cfgEnabled = SearchConfig::instance()->getConfig(GRANDSEARCH_SEMANTIC_GROUP, GRANDSEARCH_SEMANTIC_ENABLED, true).toBool();
+    bool cfgEnabled = GrandSearchConfig::instance()->isSemanticSearchEnabled();
     return cfgEnabled && isFileIndexSearchEnabled();
 }
 
@@ -441,8 +408,9 @@ void SearchHintWidget::initConnect()
     // 关闭按钮点击
     connect(m_closeButton, &DIconButton::clicked, this, [this]() {
         qCDebug(logGrandSearch) << "Search hint dismissed by user, type:" << static_cast<int>(m_currentType);
-        if (m_currentType == HintType::AuthHint)
-            SearchConfig::instance()->setConfig(GRANDSEARCH_AUTHPROMPT_GROUP, GRANDSEARCH_AUTHPROMPT_DISMISSED, true);
+        if (m_currentType == HintType::AuthHint) {
+            GrandSearchConfig::instance()->setAuthPromptDismissed(true);
+        }
         dismissAndReevaluate();
     });
 
@@ -460,13 +428,21 @@ void SearchHintWidget::initConnect()
                 updateIndexStatus(idx, state, grade);
             });
 
-    // 文管搜索配置变化（如在文管设置中开/关文件索引）时重新评估
-    if (m_searchDConfig) {
-        connect(m_searchDConfig, &DConfig::valueChanged, this, [this](const QString &key) {
-            qCDebug(logGrandSearch) << "File manager search config changed:" << key;
-            evaluateAndShow();
-        });
-    }
+    // 配置变化（文管搜索开关、全局搜索智能搜索/授权提示）时重新评估
+    connect(GrandSearchConfig::instance(), &GrandSearchConfig::valueChanged,
+            this, [this](const QString &config, const QString &key) {
+                qCDebug(logGrandSearch) << "Search config changed:" << config << key;
+                if (config == QLatin1String(GRANDSEARCH_CONFIG_NAME)
+                    && key != QLatin1String(GRANDSEARCH_KEY_ENABLE_SEMANTIC_SEARCH)
+                    && key != QLatin1String(GRANDSEARCH_KEY_AUTH_PROMPT_DISMISSED)) {
+                    return;
+                }
+                if (config != QLatin1String(GRANDSEARCH_CONFIG_NAME)
+                    && config != QLatin1String(GRANDSEARCH_FILE_MANAGER_SEARCH_CONFIG_NAME)) {
+                    return;
+                }
+                evaluateAndShow();
+            });
 }
 
 void SearchHintWidget::updateIndexStatus(IndexStatusMonitor::Index idx, const QString &state, const QString &grade)

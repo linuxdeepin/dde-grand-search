@@ -53,14 +53,19 @@ set(APP_UT_SRC
 
 # configuration 模块源码
 set(CONFIG_SRC
-    "${PROJECT_DAEMONSRC_PATH}/configuration/configer.cpp"
-    "${PROJECT_DAEMONSRC_PATH}/configuration/userpreference.cpp"
+    "${PROJECT_SOURCE_PATH}/global/grandsearchconfig.cpp"
+    "${PROJECT_SOURCE_PATH}/global/grandsearchconfig.h"
+    "${PROJECT_SOURCE_PATH}/global/configmigration.cpp"
+    "${PROJECT_SOURCE_PATH}/global/configmigration.h"
+    "${PROJECT_SOURCE_PATH}/global/searchengineutils.cpp"
+    "${PROJECT_SOURCE_PATH}/global/searchengineutils.h"
 )
 
 # configuration 模块单元测试文件
 set(CONFIG_UT_SRC
-    "configuration/ut_configer.cpp"
-    "configuration/ut_userpreference.cpp"
+    "configuration/ut_searchengineutils.cpp"
+    "configuration/ut_grandsearchconfig.cpp"
+    "configuration/ut_configmigration.cpp"
 )
 
 
@@ -111,6 +116,7 @@ add_executable(${BIN_NAME} ${SRCS})
 target_include_directories(${BIN_NAME} PUBLIC
     ${CMAKE_SOURCE_DIR}/include
     ${PROJECT_3RDPARTY_PATH}
+    ${DtkCore_INCLUDE_DIRS}
 )
 
 target_link_libraries(${BIN_NAME} PRIVATE

@@ -5,8 +5,8 @@
 #include "matchcontroller_p.h"
 #include "matchcontroller.h"
 #include "gui/datadefine.h"
-#include "business/config/searchconfig.h"
 #include "global/builtinsearch.h"
+#include "global/grandsearchconfig.h"
 #include "global/searchconfigdefine.h"
 #include "utils/utils.h"
 
@@ -25,10 +25,27 @@ MatchControllerPrivate::MatchControllerPrivate(MatchController *parent)
 
     m_daemonDbus = new DaemonGrandSearchInterface(this);
 
-    m_enableBestMatch = SearchConfig::instance()->getConfig(GRANDSEARCH_CUSTOM_GROUP, GRANDSEARCH_CUSTOM_BESTMATCH, m_enableBestMatch).toBool();
-    m_firstItemLimit = SearchConfig::instance()->getConfig(GRANDSEARCH_CUSTOM_GROUP, GRANDSEARCH_CUSTOM_BESTMATCH_FIRSTITEMLIMIT, m_firstItemLimit).toInt();
-    m_firstWaitTime = SearchConfig::instance()->getConfig(GRANDSEARCH_CUSTOM_GROUP, GRANDSEARCH_CUSTOM_BESTMATCH_FIRSTWAITTIME, m_firstWaitTime).toInt();
-    m_bestItemMaxCount = SearchConfig::instance()->getConfig(GRANDSEARCH_CUSTOM_GROUP, GRANDSEARCH_CUSTOM_BESTMATCH_MAXCOUNT, m_bestItemMaxCount).toInt();
+    auto *config = GrandSearchConfig::instance();
+    m_enableBestMatch = config->isBestMatchEnabled();
+    m_firstItemLimit = config->bestMatchFirstItemLimit();
+    m_firstWaitTime = config->bestMatchFirstWaitTime();
+    m_bestItemMaxCount = config->bestMatchMaxCount();
+
+    connect(config, &GrandSearchConfig::valueChanged, this, [this](const QString &configName, const QString &key) {
+        if (configName != QLatin1String(GRANDSEARCH_CONFIG_NAME))
+            return;
+
+        auto *cfgObj = GrandSearchConfig::instance();
+        if (key == QLatin1String(GRANDSEARCH_KEY_ENABLE_BEST_MATCH)) {
+            m_enableBestMatch = cfgObj->isBestMatchEnabled();
+        } else if (key == QLatin1String(GRANDSEARCH_KEY_BEST_MATCH_FIRST_ITEM_LIMIT)) {
+            m_firstItemLimit = cfgObj->bestMatchFirstItemLimit();
+        } else if (key == QLatin1String(GRANDSEARCH_KEY_BEST_MATCH_FIRST_WAIT_TIME)) {
+            m_firstWaitTime = cfgObj->bestMatchFirstWaitTime();
+        } else if (key == QLatin1String(GRANDSEARCH_KEY_BEST_MATCH_MAX_COUNT)) {
+            m_bestItemMaxCount = cfgObj->bestMatchMaxCount();
+        }
+    });
 
     qCDebug(logGrandSearch) << "Match controller configuration - Best match:" << m_enableBestMatch
                             << "First item limit:" << m_firstItemLimit

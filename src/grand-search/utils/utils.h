@@ -120,6 +120,10 @@ public:
     static void notifyMessage(const QString &title, const QString &msg,
                               const QStringList &actions, const QVariantMap &hints);
 
+    // 打开文管搜索设置页
+    static QStringList fileManagerSearchSettingsCommand();
+    static void openFileManagerSearchSettings();
+
 private:
     static bool openAppStoreMatchedItem(const MatchedItem &item);
     static bool openAppStoreUri(const QString &uri);

@@ -5,16 +5,14 @@
 #include "ocrtextsearcher.h"
 #include "ocrtextworker.h"
 #include "global/builtinsearch.h"
+#include "global/grandsearchconfig.h"
+#include "global/searchconfigdefine.h"
 
 #include <dfm-search/dsearch_global.h>
-
-#include <DConfig>
 
 #include <QLoggingCategory>
 
 Q_DECLARE_LOGGING_CATEGORY(logDaemon)
-
-DCORE_USE_NAMESPACE
 
 using namespace GrandSearch;
 
@@ -32,12 +30,9 @@ QString OcrTextSearcher::name() const
 bool OcrTextSearcher::isActive() const
 {
     // Check if OCR search is enabled via DConfig
-    DConfig *dcfg = DConfig::create("org.deepin.dde.file-manager", "org.deepin.dde.file-manager.search");
-    if (!dcfg)
-        return false;
-
-    bool enabled = dcfg->value("enableOcrTextSearch").toBool() && DFMSEARCH::Global::isOcrTextIndexAvailable();
-    delete dcfg;
+    auto *config = GrandSearchConfig::instance();
+    bool enabled = config->isOcrTextSearchEnabled()
+            && DFMSEARCH::Global::isOcrTextIndexAvailable();
 
     qCDebug(logDaemon) << "OcrTextSearcher activity check - OCR enabled:" << enabled;
     return enabled;

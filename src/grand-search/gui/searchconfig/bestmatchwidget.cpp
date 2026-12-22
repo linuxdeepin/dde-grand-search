@@ -1,17 +1,19 @@
 // SPDX-FileCopyrightText: 2022 - 2026 UnionTech Software Technology Co., Ltd.
+#include "configchangedebouncer.h"
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "bestmatchwidget.h"
 #include "switchwidget/switchwidget.h"
 #include "gui/datadefine.h"
-#include "business/config/searchconfig.h"
+#include "global/grandsearchconfig.h"
 #include "utils/utils.h"
 #include "global/builtinsearch.h"
 #include "global/searchconfigdefine.h"
 
 #include <DFontSizeManager>
 #include <DGuiApplicationHelper>
+#include <QSignalBlocker>
 #include <QLoggingCategory>
 
 Q_DECLARE_LOGGING_CATEGORY(logGrandSearch)
@@ -25,6 +27,8 @@ BestMatchWidget::BestMatchWidget(QWidget *parent)
 {
     qCDebug(logGrandSearch) << "Creating BestMatchWidget";
 
+    m_refresher = new ConfigChangeDebouncer(this, [this]() { refreshFromConfig(); });
+
     m_groupLabel = new QLabel(tr("Best match"), this);
     m_groupLabel->adjustSize();
 
@@ -34,28 +38,31 @@ BestMatchWidget::BestMatchWidget(QWidget *parent)
 
     m_mainLayout->addWidget(m_groupLabel);
 
-    m_groupName = {{GRANDSEARCH_CUSTOM_BESTMATCH, GroupName_Best}};
+    m_groupName = {{GRANDSEARCH_KEY_ENABLE_BEST_MATCH, GroupName_Best}};
 
     QStringList displayOrder;
-    displayOrder << GRANDSEARCH_CUSTOM_BESTMATCH;
+    displayOrder << GRANDSEARCH_KEY_ENABLE_BEST_MATCH;
 
     m_displayIcons << QStringLiteral("bestmatch");
 
+    auto *config = GrandSearchConfig::instance();
     for (int i = 0; i < displayOrder.count(); ++i) {
         const QString &searchGroup = displayOrder.at(i);
-        bool enable = SearchConfig::instance()->getConfig(GRANDSEARCH_CUSTOM_GROUP, searchGroup, true).toBool();
+        bool enable = config->isBestMatchEnabled();
         SwitchWidget *switchWidget = new SwitchWidget(this);
         switchWidget->setFixedSize(SWITCHWIDGETWIDTH, SWITCHWIDGETHEIGHT);
         switchWidget->setEnableBackground(true);
         switchWidget->setTitle(m_groupName.value(searchGroup));
         switchWidget->setChecked(enable);
-        switchWidget->setProperty(GRANDSEARCH_CUSTOM_GROUP, searchGroup);
+        switchWidget->setProperty(GRANDSEARCH_CONFIG_KEY_PROPERTY, searchGroup);
 
         m_mainLayout->addWidget(switchWidget);
         m_switchWidgets.append(switchWidget);
 
         connect(switchWidget, &SwitchWidget::checkedChanged, this, &BestMatchWidget::onSwitchStateChanged);
     }
+
+    connect(config, &GrandSearchConfig::valueChanged, this, &BestMatchWidget::onConfigChanged);
 
     setLayout(m_mainLayout);
     updateIcons();
@@ -76,10 +83,35 @@ void BestMatchWidget::onSwitchStateChanged(const bool checked)
     SwitchWidget *switchWidget = qobject_cast<SwitchWidget *>(obj);
 
     if (switchWidget) {
-        QString group = switchWidget->property(GRANDSEARCH_CUSTOM_GROUP).toString();
-        qCDebug(logGrandSearch) << "Best match configuration changed - Group:" << group
+        QString key = switchWidget->property(GRANDSEARCH_CONFIG_KEY_PROPERTY).toString();
+        qCDebug(logGrandSearch) << "Best match configuration changed - Key:" << key
                                 << "Enabled:" << checked;
-        SearchConfig::instance()->setConfig(GRANDSEARCH_CUSTOM_GROUP, group, checked);
+        GrandSearchConfig::instance()->setBestMatchEnabled(checked);
+    }
+}
+
+void BestMatchWidget::onConfigChanged(const QString &config, const QString &key)
+{
+    if (config != QLatin1String(GRANDSEARCH_CONFIG_NAME))
+        return;
+    if (key != QLatin1String(GRANDSEARCH_KEY_ENABLE_BEST_MATCH))
+        return;
+
+    if (m_refresher)
+        m_refresher->trigger();
+}
+
+
+void BestMatchWidget::refreshFromConfig()
+{
+    const bool enable = GrandSearchConfig::instance()->isBestMatchEnabled();
+    for (SwitchWidget *switchWidget : m_switchWidgets) {
+        if (!switchWidget)
+            continue;
+        if (switchWidget->checked() != enable) {
+            QSignalBlocker blocker(switchWidget);
+            switchWidget->setChecked(enable);
+        }
     }
 }
 

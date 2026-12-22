@@ -12,7 +12,7 @@
 
 namespace GrandSearch {
 
-class BlackListWidget;
+class IndexScopeWidget;
 class SemanticSearchWidget;
 
 class IndexWidget : public Dtk::Widget::DWidget
@@ -26,7 +26,7 @@ private:
     QVBoxLayout *m_mainLayout = nullptr;
     QLabel *m_groupLabel = nullptr;
     SemanticSearchWidget *m_semanticSearchWidget = nullptr;
-    BlackListWidget *m_blackListWidget = nullptr;
+    IndexScopeWidget *m_indexScopeWidget = nullptr;
 };
 
 }

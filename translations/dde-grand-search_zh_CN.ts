@@ -105,19 +105,6 @@
     </message>
 </context>
 <context>
-    <name>GrandSearch::BlackListWidget</name>
-    <message>
-        <location filename="../src/grand-search/gui/searchconfig/blacklistwidget.cpp" line="32"/>
-        <source>Excluded path</source>
-        <translation>路径黑名单</translation>
-    </message>
-    <message>
-        <location filename="../src/grand-search/gui/searchconfig/blacklistwidget.cpp" line="43"/>
-        <source>Add paths to the exclusion list to prevent searching in them.</source>
-        <translation>可将不希望被搜索到的路径添加至黑名单中。</translation>
-    </message>
-</context>
-<context>
     <name>GrandSearch::CustomWidget</name>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/customwidget.cpp" line="31"/>
@@ -137,26 +124,6 @@
         <location filename="../src/grand-search-dock-plugin/ddegrandsearchdockplugin.cpp" line="201"/>
         <source>Search settings</source>
         <translation>搜索设置</translation>
-    </message>
-</context>
-<context>
-    <name>GrandSearch::DeleteDialog</name>
-    <message>
-        <location filename="../src/grand-search/gui/searchconfig/blacklistview/deletedialog.cpp" line="19"/>
-        <source>Do you want to remove the path from the exclusion list?</source>
-        <translation>是否从路径黑名单中移出选中路径？</translation>
-    </message>
-    <message>
-        <location filename="../src/grand-search/gui/searchconfig/blacklistview/deletedialog.cpp" line="29"/>
-        <source>Cancel</source>
-        <comment>button</comment>
-        <translation>取 消</translation>
-    </message>
-    <message>
-        <location filename="../src/grand-search/gui/searchconfig/blacklistview/deletedialog.cpp" line="41"/>
-        <source>Confirm</source>
-        <comment>button</comment>
-        <translation>确 定</translation>
     </message>
 </context>
 <context>
@@ -244,6 +211,24 @@
         <location filename="../src/grand-search/gui/searchconfig/indexwidget.cpp" line="31"/>
         <source>Index</source>
         <translation>索引</translation>
+    </message>
+</context>
+<context>
+    <name>GrandSearch::IndexScopeWidget</name>
+    <message>
+        <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="32"/>
+        <source>Index scope</source>
+        <translation>索引范围</translation>
+    </message>
+    <message>
+        <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="44"/>
+        <source>Included and excluded directories for indexing are set in the file manager and apply to both the file manager and grand search.</source>
+        <translation>索引的包含与排除目录，需在文件管理器中设置，并在文件管理器与全局搜索中统一生效</translation>
+    </message>
+    <message>
+        <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="72"/>
+        <source>Go to settings</source>
+        <translation>去设置</translation>
     </message>
 </context>
 <context>
@@ -389,6 +374,10 @@
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="167"/>
         <source>Invalid URL</source>
         <translation>URL格式错误</translation>
+    </message>
+    <message>
+        <source>This setting is managed by the system administrator and cannot be changed.</source>
+        <translation>此设置由系统管理员管理，无法更改</translation>
     </message>
 </context>
 <context>

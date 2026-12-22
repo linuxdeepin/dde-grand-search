@@ -1,10 +1,11 @@
 // SPDX-FileCopyrightText: 2021 - 2026 UnionTech Software Technology Co., Ltd.
+#include "configchangedebouncer.h"
 //
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 #include "planwidget.h"
-#include "business/config/searchconfig.h"
 #include "global/builtinsearch.h"
+#include "global/grandsearchconfig.h"
 #include "global/searchconfigdefine.h"
 #include "switchwidget/switchwidget.h"
 #include "hyperlinklabel/hyperlinklabel.h"
@@ -15,6 +16,7 @@
 #include <DSysInfo>
 
 #include <QLabel>
+#include <QSignalBlocker>
 #include <QVBoxLayout>
 #include <QLoggingCategory>
 
@@ -29,6 +31,8 @@ PlanWidget::PlanWidget(QWidget *parent)
 {
     qCDebug(logGrandSearch) << "Creating PlanWidget";
 
+    m_refresher = new ConfigChangeDebouncer(this, [this]() { refreshFromConfig(); });
+
     m_groupLabel = new QLabel(tr("Search experience program"), this);
     m_groupLabel->adjustSize();
 
@@ -40,7 +44,8 @@ PlanWidget::PlanWidget(QWidget *parent)
     QString display = tr("Join search experience program");
     m_displayIcon = "experienceplan";
 
-    bool enable = SearchConfig::instance()->getConfig(GRANDSEARCH_PLAN_GROUP, GRANDSEARCH_PLAN_EXPERIENCE, false).toBool();
+    auto *config = GrandSearchConfig::instance();
+    bool enable = config->isExperiencePlanEnabled();
     m_switchWidget = new SwitchWidget(this);
     m_switchWidget->setFixedSize(SWITCHWIDGETWIDTH, SWITCHWIDGETHEIGHT);
     m_switchWidget->setEnableBackground(true);
@@ -48,7 +53,6 @@ PlanWidget::PlanWidget(QWidget *parent)
     m_switchWidget->setChecked(enable);
     m_mainLayout->addSpacerItem(new QSpacerItem(10, 10));
     m_mainLayout->addWidget(m_switchWidget);
-    m_switchWidget->setProperty(GRANDSEARCH_SEARCH_GROUP, GRANDSEARCH_PLAN_EXPERIENCE);
 
     QString content = tr("Joining the search experience program means that "
                          "you grant and authorize us to collect the information of "
@@ -85,6 +89,7 @@ PlanWidget::PlanWidget(QWidget *parent)
     updateIcons();
 
     connect(m_switchWidget, &SwitchWidget::checkedChanged, this, &PlanWidget::onSwitchStateChanged);
+    connect(config, &GrandSearchConfig::valueChanged, this, &PlanWidget::onConfigChanged);
     connect(DGuiApplicationHelper::instance(), &DGuiApplicationHelper::themeTypeChanged, this, &PlanWidget::updateIcons);
 
     qCDebug(logGrandSearch) << "PlanWidget created successfully";
@@ -102,7 +107,28 @@ void PlanWidget::onSwitchStateChanged(const bool checked)
 
     if (switchWidget) {
         qCDebug(logGrandSearch) << "Search experience program configuration changed - Enabled:" << checked;
-        SearchConfig::instance()->setConfig(GRANDSEARCH_PLAN_GROUP, GRANDSEARCH_PLAN_EXPERIENCE, checked);
+        GrandSearchConfig::instance()->setExperiencePlanEnabled(checked);
+    }
+}
+
+void PlanWidget::onConfigChanged(const QString &config, const QString &key)
+{
+    if (config != QLatin1String(GRANDSEARCH_CONFIG_NAME))
+        return;
+    if (key != QLatin1String(GRANDSEARCH_KEY_ENABLE_EXPERIENCE_PLAN))
+        return;
+
+    if (m_refresher)
+        m_refresher->trigger();
+}
+
+
+void PlanWidget::refreshFromConfig()
+{
+    const bool enable = GrandSearchConfig::instance()->isExperiencePlanEnabled();
+    if (m_switchWidget && m_switchWidget->checked() != enable) {
+        QSignalBlocker blocker(m_switchWidget);
+        m_switchWidget->setChecked(enable);
     }
 }
 

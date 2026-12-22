@@ -7,8 +7,8 @@
 #include "global/commontools.h"
 #include "utils/specialtools.h"
 #include "global/searchhelper.h"
+#include "global/grandsearchconfig.h"
 #include "global/searchconfigdefine.h"
-#include "configuration/configer.h"
 
 #include <dfm-search/dsearch_global.h>
 
@@ -233,7 +233,7 @@ QVariantHash FileSearchUtils::extraData(const QFileInfo &info, const QStringList
 
     QVariantHash hash;
     QStringList datas;
-    auto config = Configer::instance()->group(GRANDSEARCH_TAILER_GROUP);
+    auto *config = GrandSearchConfig::instance();
 
     // 修改时间
     auto timeModified = CommonTools::getFileModifiedTime(info.absoluteFilePath()).toString("yyyy-MM-dd hh:mm");
@@ -241,7 +241,7 @@ QVariantHash FileSearchUtils::extraData(const QFileInfo &info, const QStringList
     qCDebug(logDaemon) << "Added modification time:" << timeModified;
 
     // 上级目录为可配置项
-    if (config->value(GRANDSEARCH_TAILER_PARENTDIR, false)) {
+    if (config->isTailerShowParentDir()) {
         datas.append(info.absolutePath());
         qCDebug(logDaemon) << "Added parent directory to tailer:" << info.absolutePath();
     }

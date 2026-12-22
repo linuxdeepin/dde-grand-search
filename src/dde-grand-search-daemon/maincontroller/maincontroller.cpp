@@ -4,7 +4,9 @@
 
 #include "maincontroller.h"
 #include "maincontroller_p.h"
-#include "configuration/configer.h"
+#include "global/grandsearchconfig.h"
+#include "global/configmigration.h"
+#include "global/builtinsearch.h"
 #include "global/searchhelper.h"
 
 #include <QDebug>
@@ -52,10 +54,6 @@ void MainControllerPrivate::buildWorker(TaskCommander *task, const QSet<QString>
     auto searchers = m_searchers->searchers();
     qCDebug(logDaemon) << "Available searchers count:" << searchers.size();
 
-    // 搜索项是否启用
-    auto config = ConfigerIns->group(GRANDSEARCH_PREF_SEARCHERENABLED);
-    Q_ASSERT(config);
-
     QStringList searcherData;
     {
         // 类目、后缀搜索的判读与准备
@@ -77,7 +75,7 @@ void MainControllerPrivate::buildWorker(TaskCommander *task, const QSet<QString>
         const QString name = searcher->name();
 
         // 判断搜索项是否可用
-        if (blankList.contains(name) || !config->value(name, true)
+        if (blankList.contains(name) || !m_searchers->isSearcherEnabled(name)
             || (!searcherData.isEmpty() && !searcherData.contains(name)))
             continue;
 
@@ -215,14 +213,17 @@ bool MainController::init()
 
     Q_ASSERT(d->m_searchers == nullptr);
 
+    // 初始化配置单例并执行旧配置迁移
+    GrandSearchConfig::instance()->init();
+    migrateLegacyConfig();
+
     d->m_searchers = new SearcherGroup(this);
     if (!d->m_searchers->init()) {
         qCCritical(logDaemon) << "Failed to initialize SearcherGroup";
         return false;
     }
 
-    // 初始化配置模块
-    return ConfigerIns->init();
+    return true;
 }
 
 bool MainController::newSearch(const QString &key)

@@ -61,6 +61,8 @@ include_directories(${CMAKE_SOURCE_DIR}/src)
 include_directories(${CMAKE_SOURCE_DIR}/3rdparty)
 include_directories(${CMAKE_SOURCE_DIR}/src/tools)
 
+include(${CMAKE_SOURCE_DIR}/cmake/install_dconfig.cmake)
+
 # 平台库目录
 set(LIB_PLATFORM_DIR "${CMAKE_INSTALL_PREFIX}/lib/${CMAKE_LIBRARY_ARCHITECTURE}")
 message("LIB_PLATFORM_DIR: ${LIB_PLATFORM_DIR}")
@@ -127,6 +129,9 @@ if (NOT DEFINED BUILD_OS_VERSION OR BUILD_OS_VERSION STREQUAL "")
 else()
     message("catch BUILD_OS_VERSION ${BUILD_OS_VERSION}")
 endif()
+
+# DConfig meta
+INSTALL_DCONFIG("org.deepin.dde.grand-search.json" "org.deepin.dde.grand-search")
 
 add_subdirectory(src/grand-search)
 add_subdirectory(src/dde-grand-search-daemon)

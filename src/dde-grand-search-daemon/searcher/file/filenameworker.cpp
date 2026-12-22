@@ -4,8 +4,9 @@
 
 #include "filenameworker_p.h"
 #include "global/builtinsearch.h"
+#include "global/grandsearchconfig.h"
+#include "global/searchconfigdefine.h"
 #include "utils/specialtools.h"
-#include "configuration/configer.h"
 
 #include <QStandardPaths>
 #include <QLoggingCategory>
@@ -32,33 +33,34 @@ void FileNameWorkerPrivate::initConfig()
     qCDebug(logDaemon) << "Initializing file search configuration";
 
     // 获取支持的搜索类目
-    auto config = ConfigerIns->group(GRANDSEARCH_CLASS_FILE_DEEPIN);
-    if (config->value(GRANDSEARCH_GROUP_FOLDER, false)) {
+    auto *config = GrandSearchConfig::instance();
+
+    if (config->isFolderSearchEnabled()) {
         qCDebug(logDaemon) << "Folder search enabled";
         m_resultCountHash.insert(FileSearchUtils::Folder, 0);
     }
 
-    if (config->value(GRANDSEARCH_GROUP_FILE, false)) {
+    if (config->isFileSearchEnabled()) {
         m_resultCountHash.insert(FileSearchUtils::File, 0);
         qCDebug(logDaemon) << "File search enabled";
     }
 
-    if (config->value(GRANDSEARCH_GROUP_FILE_VIDEO, false)) {
+    if (config->isVideoSearchEnabled()) {
         m_resultCountHash.insert(FileSearchUtils::Video, 0);
         qCDebug(logDaemon) << "Video search enabled";
     }
 
-    if (config->value(GRANDSEARCH_GROUP_FILE_AUDIO, false)) {
+    if (config->isAudioSearchEnabled()) {
         m_resultCountHash.insert(FileSearchUtils::Audio, 0);
         qCDebug(logDaemon) << "Audio search enabled";
     }
 
-    if (config->value(GRANDSEARCH_GROUP_FILE_PICTURE, false)) {
+    if (config->isPictureSearchEnabled()) {
         m_resultCountHash.insert(FileSearchUtils::Picture, 0);
         qCDebug(logDaemon) << "Picture search enabled";
     }
 
-    if (config->value(GRANDSEARCH_GROUP_FILE_DOCUMNET, false)) {
+    if (config->isDocumentSearchEnabled()) {
         m_resultCountHash.insert(FileSearchUtils::Document, 0);
         qCDebug(logDaemon) << "Document search enabled";
     }
@@ -139,10 +141,6 @@ SearchOptions FileNameWorkerPrivate::createSearchOptions() const
 
     SearchOptions options;
     options.setSearchPath(m_searchPath);
-
-    auto config = Configer::instance()->group(GRANDSEARCH_BLACKLIST_GROUP);
-    auto blacklist = config->value(GRANDSEARCH_BLACKLIST_PATH, QStringList());
-    options.setSearchExcludedPaths(blacklist);
 
     // 检查文件名索引目录是否可用，如果不可用则回退到实时搜索
     if (DFMSEARCH::Global::isFileNameIndexDirectoryAvailable()) {

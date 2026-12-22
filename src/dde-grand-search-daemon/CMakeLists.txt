@@ -160,15 +160,6 @@ set(SEARCHPLUGIN
     ${SEARCHPLUGIN_PROT}
 )
 
-set(GDCONFIGURATION
-    configuration/configer.h
-    configuration/configer_p.h
-    configuration/configer.cpp
-    configuration/preferenceitem.h
-    configuration/userpreference.h
-    configuration/userpreference.cpp
-)
-
 set(UTILS
     utils/searchpluginconf.h
     utils/searchplugininfo.h
@@ -189,7 +180,6 @@ set(SRCS
     ${SEARCHER}
     ${SEMANTIC_FILES}
     ${SEARCHPLUGIN}
-    ${GDCONFIGURATION}
 )
 
 if (${QT_VERSION_MAJOR} EQUAL 5)

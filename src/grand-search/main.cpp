@@ -5,6 +5,8 @@
 #include "environments.h"
 #include "global/grandsearch_global.h"
 #include "global/framelogmanager.h"
+#include "global/grandsearchconfig.h"
+#include "global/configmigration.h"
 
 #include "gui/mainwindow.h"
 #include "gui/searchconfig/configwidget.h"
@@ -48,6 +50,10 @@ int main(int argc, char *argv[])
 
     // 设置终端和文件记录日志
     dgsLogManager->applySuggestedLogSettings();
+
+    // 初始化配置单例并执行旧配置迁移
+    GrandSearchConfig::instance()->init();
+    migrateLegacyConfig();
 
     QCommandLineParser parser;
 

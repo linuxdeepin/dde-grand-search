@@ -70,6 +70,7 @@ sed -i 's|lib/|%{_lib}/|' src/grand-search-dock-plugin/CMakeLists.txt
 %{_datadir}/dbus-1/services/com.deepin.dde.GrandSearch.service
 %{_datadir}/dbus-1/services/com.deepin.dde.daemon.GrandSearch.service
 %{_datadir}/dde-grand-search/translations
+%{_datadir}/dsg/configs/org.deepin.dde.grand-search
 %{_datadir}/glib-2.0/schemas/com.deepin.dde.dock.module.grand-search.gschema.xml
 %{_datadir}/applications/dde-grand-search-daemon.desktop
 
