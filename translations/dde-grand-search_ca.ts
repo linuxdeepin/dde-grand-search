@@ -329,7 +329,7 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="68"/>
         <source>This setting is managed by the system administrator and cannot be changed.</source>
-        <translation type="unfinished"/>
+        <translation>Aquest paràmetre està gestionat per l&apos;administrador del sistema i no es pot modificar.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="129"/>
@@ -608,7 +608,7 @@
         <location filename="../src/grand-search/gui/datadefine.h" line="28"/>
         <location filename="../src/grand-search/utils/utils.cpp" line="846"/>
         <source>App Store</source>
-        <translation type="unfinished"/>
+        <translation>Botiga d&apos;aplicacions</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="29"/>
@@ -693,7 +693,7 @@
     <message>
         <location filename="../src/grand-search/utils/utils.cpp" line="847"/>
         <source>Unable to open App Store. Please check whether App Store is installed.</source>
-        <translation type="unfinished"/>
+        <translation>No es pot obrir la Botiga d&apos;aplicacions. Comproveu si el paquet d&apos;App Store està instal·lat.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/utils/utils.cpp" line="1207"/>
