@@ -180,7 +180,7 @@
         <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="46"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="231"/>
         <source>Get</source>
-        <translation type="unfinished"/>
+        <translation>Obter</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="402"/>
@@ -190,7 +190,7 @@
     <message>
         <location filename="../src/dde-grand-search-daemon/searcher/appstore/appstoreworker.cpp" line="333"/>
         <source>Search in App Store for &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>Pesquisar por &quot;%1&quot; na loja de aplicativos</translation>
     </message>
 </context>
 <context>
