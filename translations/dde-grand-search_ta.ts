@@ -99,28 +99,15 @@
 <context>
     <name>GrandSearch::BestMatchWidget</name>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/bestmatchwidget.cpp" line="28"/>
+        <location filename="../src/grand-search/gui/searchconfig/bestmatchwidget.cpp" line="32"/>
         <source>Best match</source>
         <translation>மேம்பட்ட ஒப்பு</translation>
     </message>
 </context>
 <context>
-    <name>GrandSearch::BlackListWidget</name>
-    <message>
-        <location filename="../src/grand-search/gui/searchconfig/blacklistwidget.cpp" line="32"/>
-        <source>Excluded path</source>
-        <translation>தவிர்க்கப்பட்ட பாதம்</translation>
-    </message>
-    <message>
-        <location filename="../src/grand-search/gui/searchconfig/blacklistwidget.cpp" line="43"/>
-        <source>Add paths to the exclusion list to prevent searching in them.</source>
-        <translation>தவிர்க்கப்பட்ட பட்டியலில் பாதங்களை சேர்க்கவும், அவற்றினுள் தேடலைத் தடை செய்யவும்.</translation>
-    </message>
-</context>
-<context>
     <name>GrandSearch::CustomWidget</name>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/customwidget.cpp" line="31"/>
+        <location filename="../src/grand-search/gui/searchconfig/customwidget.cpp" line="30"/>
         <source>Custom search</source>
         <translation>தனிப்பட்ட தேடல்</translation>
     </message>
@@ -137,26 +124,6 @@
         <location filename="../src/grand-search-dock-plugin/ddegrandsearchdockplugin.cpp" line="201"/>
         <source>Search settings</source>
         <translation>தேடல் அமைப்புகள்</translation>
-    </message>
-</context>
-<context>
-    <name>GrandSearch::DeleteDialog</name>
-    <message>
-        <location filename="../src/grand-search/gui/searchconfig/blacklistview/deletedialog.cpp" line="19"/>
-        <source>Do you want to remove the path from the exclusion list?</source>
-        <translation>இந்த பாதத்தை தவிர்க்கப்பட்ட பட்டியலிலிருந்து நீக்க விரும்புகிறீர்களா?</translation>
-    </message>
-    <message>
-        <location filename="../src/grand-search/gui/searchconfig/blacklistview/deletedialog.cpp" line="29"/>
-        <source>Cancel</source>
-        <comment>button</comment>
-        <translation>தவறு</translation>
-    </message>
-    <message>
-        <location filename="../src/grand-search/gui/searchconfig/blacklistview/deletedialog.cpp" line="41"/>
-        <source>Confirm</source>
-        <comment>button</comment>
-        <translation>உறுதிபெறு</translation>
     </message>
 </context>
 <context>
@@ -212,22 +179,51 @@
 <context>
     <name>GrandSearch::GrandSearchListDelegate</name>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="250"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="46"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="231"/>
+        <source>Get</source>
+        <translation>பெறு</translation>
+    </message>
+    <message>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="402"/>
         <source>Modified at </source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/dde-grand-search-daemon/searcher/appstore/appstoreworker.cpp" line="333"/>
+        <source>Search in App Store for &quot;%1&quot;</source>
+        <translation>App Store இல் &quot;%1&quot; தேடு</translation>
     </message>
 </context>
 <context>
     <name>GrandSearch::GroupWidget</name>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/groupwidget.cpp" line="343"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/groupwidget.cpp" line="344"/>
         <source>More</source>
         <translation>மேலும்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/groupwidget.cpp" line="379"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/groupwidget.cpp" line="380"/>
         <source>No search results</source>
         <translation type="unfinished">No search results</translation>
+    </message>
+</context>
+<context>
+    <name>GrandSearch::IndexScopeWidget</name>
+    <message>
+        <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="34"/>
+        <source>Index scope</source>
+        <translation>குறியீட்டு வரம்பு</translation>
+    </message>
+    <message>
+        <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="47"/>
+        <source>Included and excluded directories for indexing are set in the file manager and apply to both the file manager and grand search.</source>
+        <translation>குறியீட்டாக்கத்திற்கு சேர்க்கப்பட்ட மற்றும் விலக்கப்பட்ட அடைவுகள் கோப்பு மேலாளரில் அமைக்கப்படுகின்றன, மேலும் அவை கோப்பு மேலாளர் மற்றும் Grand Search இரண்டிற்கும் பொருந்தும்.</translation>
+    </message>
+    <message>
+        <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="72"/>
+        <source>Go to settings</source>
+        <translation>அமைப்புகளுக்குச் செல்</translation>
     </message>
 </context>
 <context>
@@ -249,37 +245,37 @@
 <context>
     <name>GrandSearch::PlanWidget</name>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="32"/>
+        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="36"/>
         <source>Search experience program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="40"/>
+        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="44"/>
         <source>Join search experience program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="53"/>
+        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="57"/>
         <source>Joining the search experience program means that you grant and authorize us to collect the information of your device and system, file icons, content and properties, applications and their configurations, the contents you search while using the Application, the time of search, the type of requested large model.If you refuse our collection and use of the aforementioned information, do not join the program.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="64"/>
+        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="68"/>
         <source>To know more about the management of your data, please refer to the UnionTech Software Privacy Policy (</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="66"/>
+        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="70"/>
         <source>https://www.uniontech.com/agreement/privacy-en</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="67"/>
+        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="71"/>
         <source>https://www.deepin.org/en/agreement/privacy/</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="69"/>
+        <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="73"/>
         <source>).</source>
         <translation type="unfinished"></translation>
     </message>
@@ -287,7 +283,7 @@
 <context>
     <name>GrandSearch::ScopeWidget</name>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/scopewidget.cpp" line="33"/>
+        <location filename="../src/grand-search/gui/searchconfig/scopewidget.cpp" line="37"/>
         <source>Search contents</source>
         <translation type="unfinished"></translation>
     </message>
@@ -318,67 +314,72 @@
 <context>
     <name>GrandSearch::SearchEngineWidget</name>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="42"/>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="39"/>
         <source>Default search engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="50"/>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="47"/>
         <source>Search for keywords by the default search engine.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="62"/>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="57"/>
         <source>Default search engine is</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="71"/>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="68"/>
+        <source>This setting is managed by the system administrator and cannot be changed.</source>
+        <translation>இந்த அமைப்பு கணினி நிர்வாகியால் நிர்வகிக்கப்படுவதால் மாற்ற முடியாது.</translation>
+    </message>
+    <message>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="129"/>
         <source>Google</source>
         <translation>கூகுள்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="72"/>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="121"/>
         <source>Baidu</source>
         <translation>பைடு</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="73"/>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="133"/>
         <source>Bing</source>
         <translation>பிங்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="74"/>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="131"/>
         <source>Yahoo</source>
         <translation>யாஹோ</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="75"/>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="125"/>
         <source>360</source>
         <translation>360</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="76"/>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="127"/>
         <source>360 AI Search</source>
         <translation>360 AI தேடல்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="77"/>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="123"/>
         <source>Sogou</source>
         <translation>சோகௌ</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="78"/>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="135"/>
         <source>Custom</source>
         <translation>தனிப்பட்டம்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="99"/>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="75"/>
         <source>You need to use &quot;%0&quot; to replace the keyword in the URL</source>
         <translation>நீங்கள் &quot;%0&quot; என்பதை URL இல் குறியீட்டை மாற்ற பயன்படுத்த வேண்டும்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="167"/>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="300"/>
         <source>Invalid URL</source>
         <translation>தவறான URL</translation>
     </message>
@@ -386,109 +387,109 @@
 <context>
     <name>GrandSearch::SearchHintWidget</name>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="120"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="88"/>
         <source>View index status</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="123"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="91"/>
         <source>Smart search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="124"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="92"/>
         <source>Indexing is in progress. You can check the index status in file manager settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="138"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="105"/>
         <source>&quot;Full-Text search&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="140"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="107"/>
         <source>&quot;Image-Content search&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="142"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="109"/>
         <source>&quot;Smart search&quot;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="285"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="252"/>
         <source>Experience </source>
         <translation>அனுபவிக்க </translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="287"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="254"/>
         <source>Some index updates failed. Search results may be incomplete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="289"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="256"/>
         <source>Waiting for index service upgrade</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="291"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="258"/>
         <source>Running on battery. Some content indexing has been paused</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="293"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="260"/>
         <source>Power save mode is enabled. Some content indexing has been paused</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="295"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="262"/>
         <source>Waiting for the device to become idle to continue updating</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="311"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="278"/>
         <source>Index is being updated. File name and file content search are available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="313"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="280"/>
         <source>Index is being updated. File name and image content search are available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="314"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="281"/>
         <source>Index is being updated. File name search is available</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="510"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="486"/>
         <source>authorize</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="532"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="508"/>
         <source>, click </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="525"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="501"/>
         <source> or </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="513"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="489"/>
         <source>Retry update</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="514"/>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="519"/>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="521"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="490"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="495"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="497"/>
         <source>View</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="518"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="494"/>
         <source>Continue updating</source>
         <translation type="unfinished"></translation>
     </message>
@@ -496,12 +497,12 @@
 <context>
     <name>GrandSearch::SemanticSearchWidget</name>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/semanticsearchwidget.cpp" line="50"/>
+        <location filename="../src/grand-search/gui/searchconfig/semanticsearchwidget.cpp" line="45"/>
         <source>Smart search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/semanticsearchwidget.cpp" line="61"/>
+        <location filename="../src/grand-search/gui/searchconfig/semanticsearchwidget.cpp" line="56"/>
         <source>When enabled, natural language search is supported in grand search, e.g., &quot;PPT documents edited yesterday&quot;.Using this feature requires file indexing to be enabled.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -509,7 +510,7 @@
 <context>
     <name>GrandSearch::StaticTextWorker</name>
     <message>
-        <location filename="../src/dde-grand-search-daemon/searcher/web/statictextworker.cpp" line="66"/>
+        <location filename="../src/dde-grand-search-daemon/searcher/web/statictextworker.cpp" line="71"/>
         <source>Search for &quot;%1&quot;</source>
         <translation> &quot;%1&quot; ஐ தேடு</translation>
     </message>
@@ -517,17 +518,17 @@
 <context>
     <name>GrandSearch::TailerWidget</name>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/tailerwidget.cpp" line="19"/>
+        <location filename="../src/grand-search/gui/searchconfig/tailerwidget.cpp" line="24"/>
         <source>Tailer settings</source>
         <translation>தேடல் அமைப்புகள்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/tailerwidget.cpp" line="29"/>
+        <location filename="../src/grand-search/gui/searchconfig/tailerwidget.cpp" line="34"/>
         <source>It is displayed at the end of search results for better identification and distinction of items with duplicate names.</source>
         <translation>இது பெயர் மறுமுறை தொடர்புடைய பொருட்களை வேறுபடுத்த மற்றும் தெளிவுபடுத்த தேடல் விளைவுகளின் முற்பாக காட்டப்படுகிறது</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/searchconfig/tailerwidget.cpp" line="38"/>
+        <location filename="../src/grand-search/gui/searchconfig/tailerwidget.cpp" line="44"/>
         <source>Parent directory</source>
         <translation>பெற்றோர் அட்டவணை</translation>
     </message>
@@ -596,62 +597,68 @@
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../src/grand-search/gui/datadefine.h" line="25"/>
+        <location filename="../src/grand-search/gui/datadefine.h" line="26"/>
         <source>Best match</source>
         <translation>சிறந்த பொருத்தம்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/datadefine.h" line="26"/>
+        <location filename="../src/grand-search/gui/datadefine.h" line="27"/>
         <source>Applications</source>
         <translation>விண்டோஸ் பயன்பாடுகள்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/datadefine.h" line="27"/>
+        <location filename="../src/grand-search/gui/datadefine.h" line="28"/>
+        <location filename="../src/grand-search/utils/utils.cpp" line="846"/>
+        <source>App Store</source>
+        <translation>App Store</translation>
+    </message>
+    <message>
+        <location filename="../src/grand-search/gui/datadefine.h" line="29"/>
         <source>Settings</source>
         <translation>அமைப்புகள்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/datadefine.h" line="28"/>
+        <location filename="../src/grand-search/gui/datadefine.h" line="30"/>
         <source>Videos</source>
         <translation>விடியோக்கள்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/datadefine.h" line="29"/>
+        <location filename="../src/grand-search/gui/datadefine.h" line="31"/>
         <source>Music</source>
         <translation>பாடல்கள்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/datadefine.h" line="30"/>
+        <location filename="../src/grand-search/gui/datadefine.h" line="32"/>
         <source>Pictures</source>
         <translation>படங்கள்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/datadefine.h" line="31"/>
+        <location filename="../src/grand-search/gui/datadefine.h" line="33"/>
         <source>Documents</source>
         <translation>கையெழுத்துகள்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/datadefine.h" line="32"/>
+        <location filename="../src/grand-search/gui/datadefine.h" line="34"/>
         <source>Folders</source>
         <translation>மூடிகள்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/datadefine.h" line="33"/>
+        <location filename="../src/grand-search/gui/datadefine.h" line="35"/>
         <source>Files</source>
         <translation>கூட்டாட்சி</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/datadefine.h" line="34"/>
+        <location filename="../src/grand-search/gui/datadefine.h" line="36"/>
         <source>Web</source>
         <translation>இணையம்</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/datadefine.h" line="36"/>
+        <location filename="../src/grand-search/gui/datadefine.h" line="38"/>
         <source>Smart match</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/datadefine.h" line="35"/>
+        <location filename="../src/grand-search/gui/datadefine.h" line="37"/>
         <source>Text found in the image</source>
         <translation type="unfinished"></translation>
     </message>
@@ -686,7 +693,12 @@
         <translation>தேசிய மாற்றம்:</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/utils/utils.cpp" line="1120"/>
+        <location filename="../src/grand-search/utils/utils.cpp" line="847"/>
+        <source>Unable to open App Store. Please check whether App Store is installed.</source>
+        <translation>App Store ஐத் திறக்க முடியவில்லை. App Store நிறுவப்பட்டுள்ளதா எனச் சரிபார்க்கவும்.</translation>
+    </message>
+    <message>
+        <location filename="../src/grand-search/utils/utils.cpp" line="1207"/>
         <source>dde-grand-search</source>
         <translation type="unfinished"></translation>
     </message>
