@@ -1,3 +1,12 @@
+dde-grand-search (6.2.0) unstable; urgency=medium
+
+  * fix: reword auth hint to place authorize link before description
+  * feat: support searching applications in App Store
+  * feat: migrate search configuration to DConfig
+  * i18n: update translations for search settings and App Store
+
+ -- liuzhangjian <liuzhangjian@uniontech.com>  Thu, 24 Dec 2026 21:53:08 +0800
+
 dde-grand-search (6.1.6) unstable; urgency=medium
 
   * i18n(grand-search): add pt_BR desktop entry translation
