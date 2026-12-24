@@ -135,6 +135,7 @@ INSTALL_DCONFIG("org.deepin.dde.grand-search.json" "org.deepin.dde.grand-search"
 
 add_subdirectory(src/grand-search)
 add_subdirectory(src/dde-grand-search-daemon)
+add_subdirectory(src/convert-search-plugin)
 add_subdirectory(src/grand-search-dock-plugin)
 add_subdirectory(src/preview-plugin)
 
