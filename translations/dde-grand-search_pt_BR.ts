@@ -211,7 +211,7 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="34"/>
         <source>Index scope</source>
-        <translation type="unfinished"/>
+        <translation>Abrangência da indexação</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="47"/>
