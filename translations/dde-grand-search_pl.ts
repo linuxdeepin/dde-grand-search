@@ -1,12 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="pl">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="pl">
 <context>
     <name>GrandSearch::AiToolBar</name>
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="49"/>
         <source>Unable to use %1, please go to the App Store to update the UOS AI version first.</source>
-        <translation>Nie można użyć %1, proszę przejdź do Sklepu z aplikacjami, aby zaktualizować wersję UOS AI.</translation>
+        <translation>Nie można użyć %1, przejdź do sklepu App Store i zaktualizuj aplikację UOS AI.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="50"/>
@@ -68,27 +66,27 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="301"/>
         <source>Summarize this document for me and provide me with a clear result directly, without any unnecessary content.</source>
-        <translation>Podsumuj ten dokument dla mnie i podaj mi jasny wynik bezpośrednio, bez żadnych zbędnych treści.</translation>
+        <translation>Podsumuj dla mnie ten dokument i podaj mi jasny wynik bez żadnych zbędnych treści.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="317"/>
         <source>Translate this document for me and provide me with a clear result directly, without any unnecessary content.</source>
-        <translation>Tłumaczenie tego dokumentu dla mnie i podanie mi jasnego wyniku bezpośrednio, bez żadnych zbędnych treści.</translation>
+        <translation>Przetłumacz dla mnie ten dokument i podaj mi jasny wynik bez żadnych zbędnych treści.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="333"/>
         <source>Expand this document for me and provide me with a clear and expanded result directly, without any unnecessary content.</source>
-        <translation>Rozszerz ten dokument dla mnie i podaj mi jasny, rozszerzony wynik bezpośrednio, bez żadnych zbędnych treści.</translation>
+        <translation>Rozszerz dla mnie ten dokument i podaj mi jasny wynik bez żadnych zbędnych treści.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="449"/>
         <source>DDE Grand Search</source>
-        <translation>DDE Grand Search</translation>
+        <translation>Wyszukiwarka DDE</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="452"/>
         <source>Unable to use %1, please go to the App Store to update the UOS AI version first.</source>
-        <translation>Nie można użyć %1, proszę przejdź do Sklepu z aplikacjami, aby zaktualizować wersję UOS AI.</translation>
+        <translation>Nie można użyć %1, przejdź do sklepu App Store i zaktualizuj aplikację UOS AI.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="453"/>
@@ -136,7 +134,7 @@
     <message>
         <location filename="../src/grand-search/gui/entrance/entrancewidget.cpp" line="68"/>
         <source>What would you like to search for?</source>
-        <translation>Co chciałbyś wyszukać?</translation>
+        <translation>Co chcesz wyszukać?</translation>
     </message>
 </context>
 <context>
@@ -144,7 +142,7 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalpreviewplugin.cpp" line="228"/>
         <source>Location:</source>
-        <translation>Położenie:</translation>
+        <translation>Lokalizacja:</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalpreviewplugin.cpp" line="257"/>
@@ -182,17 +180,17 @@
         <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="46"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="231"/>
         <source>Get</source>
-        <translation>Pobierz</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="402"/>
         <source>Modified at </source>
-        <translation type="unfinished"></translation>
+        <translation>Zmodyfikowano</translation>
     </message>
     <message>
         <location filename="../src/dde-grand-search-daemon/searcher/appstore/appstoreworker.cpp" line="333"/>
         <source>Search in App Store for &quot;%1&quot;</source>
-        <translation>Wyszukaj &quot;%1&quot; w App Store</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -213,17 +211,17 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="34"/>
         <source>Index scope</source>
-        <translation>Zakres indeksu</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="47"/>
         <source>Included and excluded directories for indexing are set in the file manager and apply to both the file manager and grand search.</source>
-        <translation>Katalogi uwzględnione i wykluczone z indeksowania są ustawiane w menedżerze plików i obowiązują zarówno w menedżerze plików, jak i w Wyszukiwarce.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="72"/>
         <source>Go to settings</source>
-        <translation>Przejdź do ustawień</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -257,7 +255,7 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="57"/>
         <source>Joining the search experience program means that you grant and authorize us to collect the information of your device and system, file icons, content and properties, applications and their configurations, the contents you search while using the Application, the time of search, the type of requested large model.If you refuse our collection and use of the aforementioned information, do not join the program.</source>
-        <translation>Dołączenie do programu doświadczenia wyszukiwania oznacza, że udzielasz i授权 nas uprawnień do zbierania informacji o Twoim urządzeniu i systemie, ikonach plików, zawartości i właściwościach, aplikacjach i ich konfiguracjach, zawartości, którą wyszukujesz, korzystając z aplikacji, czasu wyszukiwania, typu żądanego dużego modelu. Jeśli odmówisz naszemu zbieraniu i wykorzystywaniu powyższych informacji, nie dołączaj do programu.</translation>
+        <translation>Przystąpienie do programu wyszukiwania oznacza wyrażenie zgody i upoważnienie nas do gromadzenia informacji o Twoim urządzeniu, systemie, ikonach, aplikacjach i ich ustawieniach, właściwościach, zawartości i datach wyszukiwań oraz używanym modelu językowym. Jeśli nie zgadzasz się na gromadzenie i wykorzystywanie powyższych informacji, nie dołączaj do programu.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="68"/>
@@ -293,22 +291,22 @@
     <message>
         <location filename="../src/grand-search/gui/entrance/searchedit.cpp" line="95"/>
         <source>Search</source>
-        <translation type="unfinished">Szukaj</translation>
+        <translation>Szukaj</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/entrance/searchedit.cpp" line="236"/>
         <source>Cut</source>
-        <translation type="unfinished">Wytnij</translation>
+        <translation>Wytnij</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/entrance/searchedit.cpp" line="240"/>
         <source>Copy</source>
-        <translation type="unfinished">Kopiuj</translation>
+        <translation>Kopiuj</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/entrance/searchedit.cpp" line="244"/>
         <source>Paste</source>
-        <translation type="unfinished">Wklej</translation>
+        <translation>Wklej</translation>
     </message>
 </context>
 <context>
@@ -331,7 +329,7 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="68"/>
         <source>This setting is managed by the system administrator and cannot be changed.</source>
-        <translation>To ustawienie jest zarządzane przez administratora systemu i nie można go zmienić.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="129"/>
@@ -371,7 +369,7 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="135"/>
         <source>Custom</source>
-        <translation>Niestandardowy</translation>
+        <translation>Własna</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="75"/>
@@ -389,109 +387,109 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="88"/>
         <source>View index status</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyświetl status indeksowania</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="91"/>
         <source>Smart search</source>
-        <translation type="unfinished"></translation>
+        <translation>Inteligentne wyszukiwanie</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="92"/>
         <source>Indexing is in progress. You can check the index status in file manager settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Indeksowanie w toku. Sprawdź status w ustawieniach Menedżera plików.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="105"/>
         <source>&quot;Full-Text search&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;Wyszukiwanie Full-Text&quot;</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="107"/>
         <source>&quot;Image-Content search&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;Przeszukiwanie zawartości obrazów&quot;</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="109"/>
         <source>&quot;Smart search&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;Inteligentne wyszukiwanie&quot;</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="252"/>
         <source>Experience </source>
-        <translation>Wypróbuj </translation>
+        <translation>Doświadczenie </translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="254"/>
         <source>Some index updates failed. Search results may be incomplete</source>
-        <translation type="unfinished"></translation>
+        <translation>Błąd aktualizacji niektórych indeksów. Wyniki wyszukiwania mogą być niekompletne</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="256"/>
         <source>Waiting for index service upgrade</source>
-        <translation type="unfinished"></translation>
+        <translation>Oczekiwanie na aktualizację usługi indeksowania</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="258"/>
         <source>Running on battery. Some content indexing has been paused</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktualizacja niektórych indeksów jest wstrzymana podczas zasilania na baterii</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="260"/>
         <source>Power save mode is enabled. Some content indexing has been paused</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktualizacja niektórych indeksów jest wstrzymana w trybie oszczędzania energii</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="262"/>
         <source>Waiting for the device to become idle to continue updating</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktualizacja zostanie wznowiona po przejściu w stan bezczynności</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="278"/>
         <source>Index is being updated. File name and file content search are available</source>
-        <translation type="unfinished"></translation>
+        <translation>Indeks jest aktualizowany. Dostępne wyszukiwanie według nazwy lub zawartości pliku</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="280"/>
         <source>Index is being updated. File name and image content search are available</source>
-        <translation type="unfinished"></translation>
+        <translation>Indeks jest aktualizowany. Dostępne wyszukiwanie według nazwy lub zawartości obrazu</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="281"/>
         <source>Index is being updated. File name search is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Indeks jest aktualizowany. Dostępne wyszukiwanie według nazwy pliku</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="486"/>
         <source>authorize</source>
-        <translation type="unfinished"></translation>
+        <translation>Autoryzuj</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="508"/>
         <source>, click </source>
-        <translation type="unfinished"></translation>
+        <translation>, kliknij </translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="501"/>
         <source> or </source>
-        <translation type="unfinished"></translation>
+        <translation> lub </translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="489"/>
         <source>Retry update</source>
-        <translation type="unfinished"></translation>
+        <translation>Ponów aktualizację</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="490"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="495"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="497"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>Wyświetl</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="494"/>
         <source>Continue updating</source>
-        <translation type="unfinished"></translation>
+        <translation>Wznów aktualizację</translation>
     </message>
 </context>
 <context>
@@ -499,12 +497,12 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/semanticsearchwidget.cpp" line="45"/>
         <source>Smart search</source>
-        <translation type="unfinished"></translation>
+        <translation>Inteligentne wyszukiwanie</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/semanticsearchwidget.cpp" line="56"/>
         <source>When enabled, natural language search is supported in grand search, e.g., &quot;PPT documents edited yesterday&quot;.Using this feature requires file indexing to be enabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Po włączeniu tej funkcji zostanie uruchomione wsparcie sztucznej inteligencji w wyszukiwarce, co pozwoli na wpisanie np. &quot;Znajdź dokumenty PPT edytowane wczoraj&quot;. Opcja wymaga włączonego indeksowania plików.</translation>
     </message>
 </context>
 <context>
@@ -525,7 +523,7 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/tailerwidget.cpp" line="34"/>
         <source>It is displayed at the end of search results for better identification and distinction of items with duplicate names.</source>
-        <translation>Jest to wyświetlane pod koniec wyników wyszukiwania dla lepszej identyfikacji i rozróżnienia przedmiotów z taką samą nazwą.</translation>
+        <translation>Wyświetlane pod koniec wyników wyszukiwania dla lepszej identyfikacji i rozróżnienia przedmiotów z taką samą nazwą.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/tailerwidget.cpp" line="44"/>
@@ -610,7 +608,7 @@
         <location filename="../src/grand-search/gui/datadefine.h" line="28"/>
         <location filename="../src/grand-search/utils/utils.cpp" line="846"/>
         <source>App Store</source>
-        <translation>App Store</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="29"/>
@@ -640,7 +638,7 @@
     <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="34"/>
         <source>Folders</source>
-        <translation>Katalogi</translation>
+        <translation>Foldery</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="35"/>
@@ -655,7 +653,7 @@
     <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="38"/>
         <source>Smart match</source>
-        <translation type="unfinished"></translation>
+        <translation>Inteligentne dopasowanie</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="37"/>
@@ -695,12 +693,12 @@
     <message>
         <location filename="../src/grand-search/utils/utils.cpp" line="847"/>
         <source>Unable to open App Store. Please check whether App Store is installed.</source>
-        <translation>Nie można otworzyć sklepu App Store. Sprawdź, czy App Store jest zainstalowany.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/utils/utils.cpp" line="1207"/>
         <source>dde-grand-search</source>
-        <translation type="unfinished"></translation>
+        <translation>dde-grand-search</translation>
     </message>
 </context>
 <context>
@@ -708,12 +706,12 @@
     <message>
         <location filename="../src/grand-search-shell-plugin/package/searchitem.qml" line="24"/>
         <source>GrandSearch</source>
-        <translation>GrandSearch</translation>
+        <translation>Wyszukiwarka</translation>
     </message>
     <message>
         <location filename="../src/grand-search-shell-plugin/package/searchitem.qml" line="44"/>
         <source>Search settings</source>
-        <translation type="unfinished">Ustawienia wyszukiwania</translation>
+        <translation>Przeszukuj ustawienia</translation>
     </message>
 </context>
 </TS>
