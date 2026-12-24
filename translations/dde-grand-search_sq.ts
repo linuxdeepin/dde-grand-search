@@ -190,7 +190,7 @@
     <message>
         <location filename="../src/dde-grand-search-daemon/searcher/appstore/appstoreworker.cpp" line="333"/>
         <source>Search in App Store for &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>Kërko në Shitore Aplikacionesh për “%1”</translation>
     </message>
 </context>
 <context>
@@ -211,7 +211,7 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="34"/>
         <source>Index scope</source>
-        <translation type="unfinished"/>
+        <translation>Fushëveprim treguesi</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="47"/>
