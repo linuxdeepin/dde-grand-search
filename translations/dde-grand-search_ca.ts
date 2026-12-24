@@ -180,7 +180,7 @@
         <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="46"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="231"/>
         <source>Get</source>
-        <translation type="unfinished"/>
+        <translation>Obtén</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="402"/>
@@ -190,7 +190,7 @@
     <message>
         <location filename="../src/dde-grand-search-daemon/searcher/appstore/appstoreworker.cpp" line="333"/>
         <source>Search in App Store for &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>Cerca «%1» a la Botiga d&apos;aplicacions</translation>
     </message>
 </context>
 <context>
@@ -211,17 +211,17 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="34"/>
         <source>Index scope</source>
-        <translation type="unfinished"/>
+        <translation>Abast de l&apos;índex</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="47"/>
         <source>Included and excluded directories for indexing are set in the file manager and apply to both the file manager and grand search.</source>
-        <translation type="unfinished"/>
+        <translation>Els directoris inclosos i exclosos per a la indexació es configuren al gestor de fitxers i s&apos;apliquen tant al gestor de fitxers com a la cerca global.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="72"/>
         <source>Go to settings</source>
-        <translation type="unfinished"/>
+        <translation>Ves a la configuració</translation>
     </message>
 </context>
 <context>
