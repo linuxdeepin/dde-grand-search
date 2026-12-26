@@ -216,12 +216,12 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="47"/>
         <source>Included and excluded directories for indexing are set in the file manager and apply to both the file manager and grand search.</source>
-        <translation type="unfinished"/>
+        <translation>Katalogi wykluczone i uwzględnione w Menedżerze plików mają również wpływ na wyszukiwarkę.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="72"/>
         <source>Go to settings</source>
-        <translation type="unfinished"/>
+        <translation>Przejdź do ustawień</translation>
     </message>
 </context>
 <context>
