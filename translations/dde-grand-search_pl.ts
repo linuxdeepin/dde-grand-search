@@ -693,7 +693,7 @@
     <message>
         <location filename="../src/grand-search/utils/utils.cpp" line="847"/>
         <source>Unable to open App Store. Please check whether App Store is installed.</source>
-        <translation type="unfinished"/>
+        <translation>Nie można otworzyć sklepu App Store. Upewnij się, że jest zainstalowany.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/utils/utils.cpp" line="1207"/>
