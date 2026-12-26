@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="es">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="es">
 <context>
     <name>GrandSearch::AiToolBar</name>
     <message>
@@ -192,7 +190,7 @@
     <message>
         <location filename="../src/dde-grand-search-daemon/searcher/appstore/appstoreworker.cpp" line="333"/>
         <source>Search in App Store for &quot;%1&quot;</source>
-        <translation>Buscar &quot;%1&quot; en App Store</translation>
+        <translation>Buscar «%1» en la Tienda de aplicaciones</translation>
     </message>
 </context>
 <context>
@@ -218,12 +216,12 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="47"/>
         <source>Included and excluded directories for indexing are set in the file manager and apply to both the file manager and grand search.</source>
-        <translation>Los directorios incluidos y excluidos de la indexación se configuran en el gestor de archivos y se aplican tanto al gestor de archivos como a la Búsqueda global.</translation>
+        <translation>Los directorios incluidos y excluidos de la indexación se configuran en el gestor de archivos y se aplican tanto al gestor de archivos como a la búsqueda global.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="72"/>
         <source>Go to settings</source>
-        <translation>Ir a ajustes</translation>
+        <translation>Ir a los ajustes</translation>
     </message>
 </context>
 <context>
@@ -331,7 +329,7 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="68"/>
         <source>This setting is managed by the system administrator and cannot be changed.</source>
-        <translation>Esta opción la gestiona el administrador del sistema y no se puede cambiar.</translation>
+        <translation>Este ajuste lo gestiona el administrador del sistema y no se puede cambiar.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="129"/>
@@ -610,7 +608,7 @@
         <location filename="../src/grand-search/gui/datadefine.h" line="28"/>
         <location filename="../src/grand-search/utils/utils.cpp" line="846"/>
         <source>App Store</source>
-        <translation>App Store</translation>
+        <translation>Tienda de aplicaciones</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="29"/>
@@ -695,7 +693,7 @@
     <message>
         <location filename="../src/grand-search/utils/utils.cpp" line="847"/>
         <source>Unable to open App Store. Please check whether App Store is installed.</source>
-        <translation>No se puede abrir App Store. Compruebe si App Store está instalado.</translation>
+        <translation>No se puede abrir la Tienda de aplicaciones. Compruebe si está instalada.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/utils/utils.cpp" line="1207"/>

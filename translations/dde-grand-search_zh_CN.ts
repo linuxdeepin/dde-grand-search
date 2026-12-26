@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="zh_CN">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="zh_CN">
 <context>
     <name>GrandSearch::AiToolBar</name>
     <message>
@@ -179,20 +177,20 @@
 <context>
     <name>GrandSearch::GrandSearchListDelegate</name>
     <message>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="46"/>
+        <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="231"/>
+        <source>Get</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="402"/>
         <source>Modified at </source>
         <translation>修改于 </translation>
     </message>
     <message>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="46"/>
-        <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="231"/>
-        <source>Get</source>
-        <translation>获取</translation>
-    </message>
-    <message>
         <location filename="../src/dde-grand-search-daemon/searcher/appstore/appstoreworker.cpp" line="333"/>
         <source>Search in App Store for &quot;%1&quot;</source>
-        <translation>在应用商店中搜索“%1”</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -213,17 +211,17 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="34"/>
         <source>Index scope</source>
-        <translation>索引范围</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="47"/>
         <source>Included and excluded directories for indexing are set in the file manager and apply to both the file manager and grand search.</source>
-        <translation>索引的包含与排除目录，需在文件管理器中设置，并在文件管理器与全局搜索中统一生效</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="72"/>
         <source>Go to settings</source>
-        <translation>去设置</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -329,6 +327,11 @@
         <translation>默认搜索引擎为</translation>
     </message>
     <message>
+        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="68"/>
+        <source>This setting is managed by the system administrator and cannot be changed.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="129"/>
         <source>Google</source>
         <translation>谷歌</translation>
@@ -378,11 +381,6 @@
         <source>Invalid URL</source>
         <translation>URL格式错误</translation>
     </message>
-    <message>
-        <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="68"/>
-        <source>This setting is managed by the system administrator and cannot be changed.</source>
-        <translation>此设置由系统管理员管理，无法更改</translation>
-    </message>
 </context>
 <context>
     <name>GrandSearch::SearchHintWidget</name>
@@ -419,52 +417,52 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="252"/>
         <source>Experience </source>
-        <translation>体验</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="254"/>
         <source>Some index updates failed. Search results may be incomplete</source>
-        <translation>部分索引更新失败，搜索结果可能不完整</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="256"/>
         <source>Waiting for index service upgrade</source>
-        <translation>等待索引服务升级</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="258"/>
         <source>Running on battery. Some content indexing has been paused</source>
-        <translation>当前使用电池，部分内容索引已暂停</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="260"/>
         <source>Power save mode is enabled. Some content indexing has been paused</source>
-        <translation>节能模式已开启，部分内容索引已暂停</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="262"/>
         <source>Waiting for the device to become idle to continue updating</source>
-        <translation>等待设备空闲后继续更新</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="278"/>
         <source>Index is being updated. File name and file content search are available</source>
-        <translation>索引更新中，已支持文件名、文件内容搜索</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="280"/>
         <source>Index is being updated. File name and image content search are available</source>
-        <translation>索引更新中，已支持文件名、图片内容搜索</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="281"/>
         <source>Index is being updated. File name search is available</source>
-        <translation>索引更新中，已支持文件名搜索</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="486"/>
         <source>authorize</source>
-        <translation>一键授权</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="508"/>
@@ -474,19 +472,19 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="501"/>
         <source> or </source>
-        <translation>或</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="489"/>
         <source>Retry update</source>
-        <translation>重新更新</translation>
+        <translation>立即更新</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="490"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="495"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="497"/>
         <source>View</source>
-        <translation>查看详情</translation>
+        <translation>查看</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="494"/>
@@ -618,11 +616,6 @@
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../src/grand-search/utils/utils.cpp" line="847"/>
-        <source>Unable to open App Store. Please check whether App Store is installed.</source>
-        <translation>无法打开应用商店，请检查应用商店是否已安装。</translation>
-    </message>
-    <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="30"/>
         <source>Videos</source>
         <translation>视频</translation>
@@ -698,6 +691,11 @@
         <translation>修改时间：</translation>
     </message>
     <message>
+        <location filename="../src/grand-search/utils/utils.cpp" line="847"/>
+        <source>Unable to open App Store. Please check whether App Store is installed.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
         <location filename="../src/grand-search/utils/utils.cpp" line="1207"/>
         <source>dde-grand-search</source>
         <translation>全局搜索</translation>
@@ -713,7 +711,7 @@
     <message>
         <location filename="../src/grand-search-shell-plugin/package/searchitem.qml" line="44"/>
         <source>Search settings</source>
-        <translation>搜索设置</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 </TS>

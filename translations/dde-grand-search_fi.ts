@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="fi">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="fi">
 <context>
     <name>GrandSearch::AiToolBar</name>
     <message>
@@ -182,17 +180,17 @@
         <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="46"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="231"/>
         <source>Get</source>
-        <translation>Hanki</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/listview/grandsearchlistdelegate.cpp" line="402"/>
         <source>Modified at </source>
-        <translation type="unfinished"></translation>
+        <translation>Muokattu</translation>
     </message>
     <message>
         <location filename="../src/dde-grand-search-daemon/searcher/appstore/appstoreworker.cpp" line="333"/>
         <source>Search in App Store for &quot;%1&quot;</source>
-        <translation>Etsi &quot;%1&quot; Sovelluskaupasta</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -213,17 +211,17 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="34"/>
         <source>Index scope</source>
-        <translation>Indeksin laajuus</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="47"/>
         <source>Included and excluded directories for indexing are set in the file manager and apply to both the file manager and grand search.</source>
-        <translation>Indeksointiin sisällytetyt ja siitä poissuljetut hakemistot asetetaan tiedostonhallinnassa, ja ne koskevat sekä tiedostonhallintaa että Suurta hakua.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="72"/>
         <source>Go to settings</source>
-        <translation>Siirry asetuksiin</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -293,22 +291,22 @@
     <message>
         <location filename="../src/grand-search/gui/entrance/searchedit.cpp" line="95"/>
         <source>Search</source>
-        <translation type="unfinished">Etsi</translation>
+        <translation>Haku</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/entrance/searchedit.cpp" line="236"/>
         <source>Cut</source>
-        <translation type="unfinished">Leikkaa</translation>
+        <translation>Leikkaa</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/entrance/searchedit.cpp" line="240"/>
         <source>Copy</source>
-        <translation type="unfinished">Kopioi</translation>
+        <translation>Kopioi</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/entrance/searchedit.cpp" line="244"/>
         <source>Paste</source>
-        <translation type="unfinished">Liitä</translation>
+        <translation>Liitä</translation>
     </message>
 </context>
 <context>
@@ -331,7 +329,7 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="68"/>
         <source>This setting is managed by the system administrator and cannot be changed.</source>
-        <translation>Tätä asetusta hallinnoi järjestelmänvalvoja, eikä sitä voi muuttaa.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="129"/>
@@ -389,109 +387,109 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="88"/>
         <source>View index status</source>
-        <translation type="unfinished"></translation>
+        <translation>Indeksin tila</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="91"/>
         <source>Smart search</source>
-        <translation type="unfinished"></translation>
+        <translation>Älykäs haku</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="92"/>
         <source>Indexing is in progress. You can check the index status in file manager settings.</source>
-        <translation type="unfinished"></translation>
+        <translation>Indeksointi on käynnissä. Voit tarkistaa indeksoinnin tilan tiedostonhallinnan asetuksista.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="105"/>
         <source>&quot;Full-Text search&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;Täysi tekstihaku&quot;</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="107"/>
         <source>&quot;Image-Content search&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;Kuvan tekstisisällön haku&quot;</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="109"/>
         <source>&quot;Smart search&quot;</source>
-        <translation type="unfinished"></translation>
+        <translation>&quot;Älykäs haku&quot;</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="252"/>
         <source>Experience </source>
-        <translation>Koe </translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="254"/>
         <source>Some index updates failed. Search results may be incomplete</source>
-        <translation type="unfinished"></translation>
+        <translation>Jokin indeksipäivitys epäonnistui. Hakutulokset saattavat olla puutteellisia</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="256"/>
         <source>Waiting for index service upgrade</source>
-        <translation type="unfinished"></translation>
+        <translation>Odotetaan indeksipalvelun päivittymistä</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="258"/>
         <source>Running on battery. Some content indexing has been paused</source>
-        <translation type="unfinished"></translation>
+        <translation>Akkukäytössä osa indeksoinnista on keskeytetty</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="260"/>
         <source>Power save mode is enabled. Some content indexing has been paused</source>
-        <translation type="unfinished"></translation>
+        <translation>Virransäästössä osa indeksoinnista on keskeytetty</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="262"/>
         <source>Waiting for the device to become idle to continue updating</source>
-        <translation type="unfinished"></translation>
+        <translation>Odotetaan siirtymistä normaaliin tilaan päivityksen jatkamiseksi</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="278"/>
         <source>Index is being updated. File name and file content search are available</source>
-        <translation type="unfinished"></translation>
+        <translation>Indeksointi käytössä. Tiedostohaku ja sisällönhaku on käytettävissä</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="280"/>
         <source>Index is being updated. File name and image content search are available</source>
-        <translation type="unfinished"></translation>
+        <translation>Indeksointi käytössä. Tiedostohaku ja kuvien sisällönhaku on käytettävissä</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="281"/>
         <source>Index is being updated. File name search is available</source>
-        <translation type="unfinished"></translation>
+        <translation>Indeksointi käytössä. Tiedostohaku on käytettävissä</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="486"/>
         <source>authorize</source>
-        <translation type="unfinished"></translation>
+        <translation>valtuuta</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="508"/>
         <source>, click </source>
-        <translation type="unfinished"></translation>
+        <translation>, paina</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="501"/>
         <source> or </source>
-        <translation type="unfinished"></translation>
+        <translation> tai </translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="489"/>
         <source>Retry update</source>
-        <translation type="unfinished"></translation>
+        <translation>Päivitä uudelleen</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="490"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="495"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="497"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>Näytä</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="494"/>
         <source>Continue updating</source>
-        <translation type="unfinished"></translation>
+        <translation>Jatka päivitystä</translation>
     </message>
 </context>
 <context>
@@ -499,12 +497,12 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/semanticsearchwidget.cpp" line="45"/>
         <source>Smart search</source>
-        <translation type="unfinished"></translation>
+        <translation>Älykäs haku</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/semanticsearchwidget.cpp" line="56"/>
         <source>When enabled, natural language search is supported in grand search, e.g., &quot;PPT documents edited yesterday&quot;.Using this feature requires file indexing to be enabled.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kun ominaisuus on käytössä, hakua käyttäjän omalla kielellä tuetaan, esim. &quot;Eilen muokatut PPT-dokumentit&quot;. Ominaisuus edellyttää, että tiedostojen indeksointi on käytössä.</translation>
     </message>
 </context>
 <context>
@@ -610,7 +608,7 @@
         <location filename="../src/grand-search/gui/datadefine.h" line="28"/>
         <location filename="../src/grand-search/utils/utils.cpp" line="846"/>
         <source>App Store</source>
-        <translation>Sovelluskauppa</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="29"/>
@@ -655,7 +653,7 @@
     <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="38"/>
         <source>Smart match</source>
-        <translation type="unfinished"></translation>
+        <translation>Älykäs osuma</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="37"/>
@@ -695,12 +693,12 @@
     <message>
         <location filename="../src/grand-search/utils/utils.cpp" line="847"/>
         <source>Unable to open App Store. Please check whether App Store is installed.</source>
-        <translation>Sovelluskauppaa ei voi avata. Tarkista, onko Sovelluskauppa asennettu.</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/utils/utils.cpp" line="1207"/>
         <source>dde-grand-search</source>
-        <translation type="unfinished"></translation>
+        <translation>dde-grand-search</translation>
     </message>
 </context>
 <context>
@@ -713,7 +711,7 @@
     <message>
         <location filename="../src/grand-search-shell-plugin/package/searchitem.qml" line="44"/>
         <source>Search settings</source>
-        <translation type="unfinished">Haun asetukset</translation>
+        <translation>Haun asetukset</translation>
     </message>
 </context>
 </TS>

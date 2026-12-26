@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="pt_BR">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="pt_BR">
 <context>
     <name>GrandSearch::AiToolBar</name>
     <message>
@@ -192,7 +190,7 @@
     <message>
         <location filename="../src/dde-grand-search-daemon/searcher/appstore/appstoreworker.cpp" line="333"/>
         <source>Search in App Store for &quot;%1&quot;</source>
-        <translation>Pesquisar &quot;%1&quot; na Loja de Aplicativos</translation>
+        <translation>Pesquisar por &quot;%1&quot; na loja de aplicativos</translation>
     </message>
 </context>
 <context>
@@ -213,17 +211,17 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="34"/>
         <source>Index scope</source>
-        <translation>Escopo do índice</translation>
+        <translation>Abrangência da indexação</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="47"/>
         <source>Included and excluded directories for indexing are set in the file manager and apply to both the file manager and grand search.</source>
-        <translation>Os diretórios incluídos e excluídos da indexação são definidos no gerenciador de arquivos e se aplicam tanto ao gerenciador de arquivos quanto à Pesquisa global.</translation>
+        <translation>Os diretórios incluídos e excluídos da indexação são definidos no gerenciador de arquivos e se aplicam tanto a ele quanto à Pesquisa Global.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="72"/>
         <source>Go to settings</source>
-        <translation>Ir para configurações</translation>
+        <translation>Acessar as configurações</translation>
     </message>
 </context>
 <context>
@@ -419,7 +417,7 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="252"/>
         <source>Experience </source>
-        <translation>Experimente </translation>
+        <translation>Experiência</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="254"/>
@@ -610,7 +608,7 @@
         <location filename="../src/grand-search/gui/datadefine.h" line="28"/>
         <location filename="../src/grand-search/utils/utils.cpp" line="846"/>
         <source>App Store</source>
-        <translation>Loja de Aplicativos</translation>
+        <translation>Loja de aplicativos</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/datadefine.h" line="29"/>
@@ -695,7 +693,7 @@
     <message>
         <location filename="../src/grand-search/utils/utils.cpp" line="847"/>
         <source>Unable to open App Store. Please check whether App Store is installed.</source>
-        <translation>Não foi possível abrir a Loja de Aplicativos. Verifique se a Loja de Aplicativos está instalada.</translation>
+        <translation>Não foi possível abrir a loja de aplicativos. Verifique se ela está instalada.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/utils/utils.cpp" line="1207"/>
