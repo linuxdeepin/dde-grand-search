@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
-<TS version="2.1" language="pt">
+<?xml version="1.0" ?><!DOCTYPE TS><TS version="2.1" language="pt">
 <context>
     <name>GrandSearch::AiToolBar</name>
     <message>
@@ -43,7 +41,7 @@
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="116"/>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="167"/>
         <source>Add to knowledge base</source>
-        <translation>Adicionar ao banco de conhecimento</translation>
+        <translation>Adicionar à base de conhecimento</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="128"/>
@@ -63,7 +61,7 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="131"/>
         <source>Add document to UOS AI knowledge base</source>
-        <translation>Adicionar documento ao banco de conhecimento do UOS AI</translation>
+        <translation>Adicionar documento à base de conhecimento do UOS AI</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="301"/>
@@ -88,7 +86,7 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="452"/>
         <source>Unable to use %1, please go to the App Store to update the UOS AI version first.</source>
-        <translation>Não é possível usar %1, por favor acesse a Loja de Aplicativos para atualizar a versão do UOS AI primeiro.</translation>
+        <translation>Não é possível usar %1; aceda primeiro à App Store para atualizar a versão do UOS AI.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/preview/generalwidget/aitoolbar.cpp" line="453"/>
@@ -192,7 +190,7 @@
     <message>
         <location filename="../src/dde-grand-search-daemon/searcher/appstore/appstoreworker.cpp" line="333"/>
         <source>Search in App Store for &quot;%1&quot;</source>
-        <translation>Pesquisar &quot;%1&quot; na App Store</translation>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -213,17 +211,17 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="34"/>
         <source>Index scope</source>
-        <translation>Âmbito do índice</translation>
+        <translation>Âmbito da indexação</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="47"/>
         <source>Included and excluded directories for indexing are set in the file manager and apply to both the file manager and grand search.</source>
-        <translation>As pastas incluídas e excluídas da indexação são definidas no gestor de ficheiros e aplicam-se tanto ao gestor de ficheiros como à Pesquisa geral.</translation>
+        <translation>As pastas incluídas e excluídas para indexação são definidas no gestor de ficheiros e aplicam-se tanto ao gestor de ficheiros como à pesquisa geral.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/indexscopewidget.cpp" line="72"/>
         <source>Go to settings</source>
-        <translation>Ir para definições</translation>
+        <translation>Ir para as definições</translation>
     </message>
 </context>
 <context>
@@ -257,7 +255,7 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="57"/>
         <source>Joining the search experience program means that you grant and authorize us to collect the information of your device and system, file icons, content and properties, applications and their configurations, the contents you search while using the Application, the time of search, the type of requested large model.If you refuse our collection and use of the aforementioned information, do not join the program.</source>
-        <translation>Participar do programa de experiência de pesquisa significa que você concede e autoriza a coleta das informações do seu dispositivo e sistema, ícones de arquivos, conteúdo e propriedades, aplicações e suas configurações, os conteúdos que você pesquisa ao usar a Aplicação, o tempo da pesquisa e o tipo de modelo de grande solicitação. Se você recusar a coleta e uso das referidas informações, não participe do programa.</translation>
+        <translation>Aderir ao programa de experiência de pesquisa significa que concede e autoriza a recolha das informações do seu dispositivo e sistema, ícones de ficheiros, conteúdo e propriedades, aplicações e respetivas configurações, os conteúdos que pesquisa ao utilizar a aplicação, a hora da pesquisa e o tipo de modelo grande solicitado. Se recusar a recolha e utilização das informações acima referidas, não adira ao programa.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/planwidget.cpp" line="68"/>
@@ -316,17 +314,17 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="39"/>
         <source>Default search engine</source>
-        <translation>Motor de busca padrão</translation>
+        <translation>Motor de pesquisa predefinido</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="47"/>
         <source>Search for keywords by the default search engine.</source>
-        <translation>Pesquisar palavras-chave pelo motor de busca padrão.</translation>
+        <translation>Pesquisar palavras-chave através do motor de pesquisa predefinido.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="57"/>
         <source>Default search engine is</source>
-        <translation>O motor de busca padrão é</translation>
+        <translation>O motor de pesquisa predefinido é</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="68"/>
@@ -376,7 +374,7 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="75"/>
         <source>You need to use &quot;%0&quot; to replace the keyword in the URL</source>
-        <translation>Você precisa usar &quot;%0&quot; para substituir a palavra-chave na URL</translation>
+        <translation>Tem de utilizar &quot;%0&quot; para substituir a palavra-chave no URL</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/searchenginewidget.cpp" line="300"/>
@@ -389,109 +387,109 @@
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="88"/>
         <source>View index status</source>
-        <translation type="unfinished">Ver estado da indexação</translation>
+        <translation>Ver estado da indexação</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="91"/>
         <source>Smart search</source>
-        <translation type="unfinished">Pesquisa inteligente</translation>
+        <translation>Pesquisa inteligente</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="92"/>
         <source>Indexing is in progress. You can check the index status in file manager settings.</source>
-        <translation type="unfinished">Indexação em curso. Pode verificar o estado da indexação das definições do gestor de ficheiros.</translation>
+        <translation>A indexação está em curso. Pode consultar o estado da indexação nas definições do gestor de ficheiros.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="105"/>
         <source>&quot;Full-Text search&quot;</source>
-        <translation type="unfinished">&quot;Pesquisa de Texto-Completo&quot;</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="107"/>
         <source>&quot;Image-Content search&quot;</source>
-        <translation type="unfinished">&quot;Pesquisa de Conteúdo-de-Imagem&quot;</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="109"/>
         <source>&quot;Smart search&quot;</source>
-        <translation type="unfinished">&quot;Pesquisa inteligente&quot;</translation>
+        <translation type="unfinished"/>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="252"/>
         <source>Experience </source>
-        <translation>Experimente </translation>
+        <translation>Experimentar </translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="254"/>
         <source>Some index updates failed. Search results may be incomplete</source>
-        <translation type="unfinished"></translation>
+        <translation>Falharam algumas atualizações do índice. Os resultados da pesquisa podem estar incompletos</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="256"/>
         <source>Waiting for index service upgrade</source>
-        <translation type="unfinished"></translation>
+        <translation>A aguardar atualização do serviço de indexação</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="258"/>
         <source>Running on battery. Some content indexing has been paused</source>
-        <translation type="unfinished"></translation>
+        <translation>A funcionar com bateria. A indexação de alguns conteúdos foi pausada</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="260"/>
         <source>Power save mode is enabled. Some content indexing has been paused</source>
-        <translation type="unfinished"></translation>
+        <translation>O modo de poupança de energia está ativado. A indexação de alguns conteúdos foi pausada</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="262"/>
         <source>Waiting for the device to become idle to continue updating</source>
-        <translation type="unfinished"></translation>
+        <translation>A aguardar que o dispositivo fique inativo para continuar a atualização</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="278"/>
         <source>Index is being updated. File name and file content search are available</source>
-        <translation type="unfinished"></translation>
+        <translation>O índice está a ser atualizado. A pesquisa por nome e conteúdo de ficheiros está disponível</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="280"/>
         <source>Index is being updated. File name and image content search are available</source>
-        <translation type="unfinished"></translation>
+        <translation>O índice está a ser atualizado. A pesquisa por nome de ficheiro e conteúdo de imagem está disponível</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="281"/>
         <source>Index is being updated. File name search is available</source>
-        <translation type="unfinished"></translation>
+        <translation>O índice está a ser atualizado. A pesquisa por nome de ficheiro está disponível</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="486"/>
         <source>authorize</source>
-        <translation type="unfinished"></translation>
+        <translation>autorizar</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="508"/>
         <source>, click </source>
-        <translation type="unfinished">, clique</translation>
+        <translation>, clique em </translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="501"/>
         <source> or </source>
-        <translation type="unfinished"></translation>
+        <translation> ou </translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="489"/>
         <source>Retry update</source>
-        <translation type="unfinished"></translation>
+        <translation>Tentar atualizar novamente</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="490"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="495"/>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="497"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>Ver</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/exhibition/matchresult/searchhintwidget.cpp" line="494"/>
         <source>Continue updating</source>
-        <translation type="unfinished"></translation>
+        <translation>Continuar a atualizar</translation>
     </message>
 </context>
 <context>
@@ -525,12 +523,12 @@
     <message>
         <location filename="../src/grand-search/gui/searchconfig/tailerwidget.cpp" line="34"/>
         <source>It is displayed at the end of search results for better identification and distinction of items with duplicate names.</source>
-        <translation>É exibido no final dos resultados de pesquisa para melhor identificação e distinção de itens com nomes duplicados.</translation>
+        <translation>É apresentado no final dos resultados de pesquisa para facilitar a identificação e distinção de itens com nomes duplicados.</translation>
     </message>
     <message>
         <location filename="../src/grand-search/gui/searchconfig/tailerwidget.cpp" line="44"/>
         <source>Parent directory</source>
-        <translation>Diretório pai</translation>
+        <translation>Pasta superior</translation>
     </message>
 </context>
 <context>
@@ -713,7 +711,7 @@
     <message>
         <location filename="../src/grand-search-shell-plugin/package/searchitem.qml" line="44"/>
         <source>Search settings</source>
-        <translation type="unfinished">Definições de pesquisa</translation>
+        <translation>Definições de pesquisa</translation>
     </message>
 </context>
 </TS>
